@@ -1,3 +1,4 @@
+// Examples for using the go-prettyprint package.
 package main
 
 import (
