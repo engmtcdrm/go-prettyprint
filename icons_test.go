@@ -1,98 +1,127 @@
-package prettyprint_test
+package prettyprint
 
 import (
+	"fmt"
 	"testing"
 
-	"github.com/engmtcdrm/go-prettyprint"
 	"github.com/stretchr/testify/assert"
 )
 
-func TestComplete(t *testing.T) {
-	expected := "\x1b[32m[✓]\x1b[0m test"
-	result := prettyprint.Complete("test")
+const (
+	testVariable = "variable"
+	testValue    = "value"
+)
+
+// Tests for [Alert] function.
+func Test_Alert(t *testing.T) {
+	expected := Yellow(IconAlert) + " " + inputStr
+	result := Alert(inputStr)
 	assert.Equal(t, expected, result)
 }
 
-func TestAlert(t *testing.T) {
-	expected := "\x1b[33m[!]\x1b[0m test"
-	result := prettyprint.Alert("test")
+// Tests for [Alertf] function.
+func Test_Alertf(t *testing.T) {
+	expected := Yellow(IconAlert) + " " + expectedStrAll
+	result := Alertf("%s %d", inputStr, inputInt)
 	assert.Equal(t, expected, result)
 }
 
-func TestRedAlert(t *testing.T) {
-	expected := "\x1b[31m[!]\x1b[0m test"
-	result := prettyprint.RedAlert("test")
+// Tests for [Complete] function.
+func Test_Complete(t *testing.T) {
+	expected := Green(IconComplete) + " " + inputStr
+	result := Complete(inputStr)
 	assert.Equal(t, expected, result)
 }
 
-func TestFail(t *testing.T) {
-	expected := "\x1b[31m[✗]\x1b[0m test"
-	result := prettyprint.Fail("test")
+// Tests for [Completef] function.
+func Test_Completef(t *testing.T) {
+	expected := Green(IconComplete) + " " + expectedStrAll
+	result := Completef("%s %d", inputStr, inputInt)
 	assert.Equal(t, expected, result)
 }
 
-func TestInfo(t *testing.T) {
-	expected := "\x1b[36m[i]\x1b[0m test"
-	result := prettyprint.Info("test")
+// Tests for [Fail] function.
+func Test_Fail(t *testing.T) {
+	expected := Red(IconFailed) + " " + inputStr
+	result := Fail(inputStr)
 	assert.Equal(t, expected, result)
 }
 
-func TestVar(t *testing.T) {
-	expected := "\x1b[36m[i]\x1b[0m \x1b[36mvariable\x1b[0m is set to \x1b[32mvalue\x1b[0m"
-	result := prettyprint.Var("variable", "value")
+// Tests for [Failf] function.
+func Test_Failf(t *testing.T) {
+	expected := Red(IconFailed) + " " + expectedStrAll
+	result := Failf("%s %d", inputStr, inputInt)
 	assert.Equal(t, expected, result)
 }
 
-func TestVarQuote(t *testing.T) {
-	expected := "\x1b[36m[i]\x1b[0m \"\x1b[36mvariable\x1b[0m\" is set to \"\x1b[32mvalue\x1b[0m\""
-	result := prettyprint.VarDoubleQuote("variable", "value")
+// Tests for [Info] function.
+func Test_Info(t *testing.T) {
+	expected := Cyan(IconInfo) + " " + inputStr
+	result := Info(inputStr)
 	assert.Equal(t, expected, result)
 }
 
-func TestCompletef(t *testing.T) {
-	expected := "\x1b[32m[✓]\x1b[0m test 123"
-	result := prettyprint.Completef("test %d", 123)
+// Tests for [Infof] function.
+func Test_Infof(t *testing.T) {
+	expected := Cyan(IconInfo) + " " + expectedStrAll
+	result := Infof("%s %d", inputStr, inputInt)
 	assert.Equal(t, expected, result)
 }
 
-func TestAlertf(t *testing.T) {
-	expected := "\x1b[33m[!]\x1b[0m test 123"
-	result := prettyprint.Alertf("test %d", 123)
+// Tests for [RedAlert] function.
+func Test_RedAlert(t *testing.T) {
+	expected := Red(IconAlert) + " " + inputStr
+	result := RedAlert(inputStr)
 	assert.Equal(t, expected, result)
 }
 
-func TestRedAlertf(t *testing.T) {
-	expected := "\x1b[31m[!]\x1b[0m test 123"
-	result := prettyprint.RedAlertf("test %d", 123)
+// Tests for [RedAlertf] function.
+func Test_RedAlertf(t *testing.T) {
+	expected := Red(IconAlert) + " " + expectedStrAll
+	result := RedAlertf("%s %d", inputStr, inputInt)
 	assert.Equal(t, expected, result)
 }
 
-func TestFailf(t *testing.T) {
-	expected := "\x1b[31m[✗]\x1b[0m test 123"
-	result := prettyprint.Failf("test %d", 123)
+// Tests for [Var] function.
+func Test_Var(t *testing.T) {
+	expected := fmt.Sprintf("%s %s is set to %s",
+		Cyan(IconInfo),
+		Cyan(testVariable),
+		Green(testValue),
+	)
+	result := Var(testVariable, testValue)
 	assert.Equal(t, expected, result)
 }
 
-func TestInfof(t *testing.T) {
-	expected := "\x1b[36m[i]\x1b[0m test 123"
-	result := prettyprint.Infof("test %d", 123)
+// Tests for [VarDoubleQuote] function.
+func Test_VarDoubleQuote(t *testing.T) {
+	expected := fmt.Sprintf("%s \"%s\" is set to \"%s\"",
+		Cyan(IconInfo),
+		Cyan(testVariable),
+		Green(testValue),
+	)
+	result := VarDoubleQuote(testVariable, testValue)
 	assert.Equal(t, expected, result)
 }
 
-func TestVarSingleQuote(t *testing.T) {
-	expected := "\x1b[36m[i]\x1b[0m '\x1b[36mvariable\x1b[0m' is set to '\x1b[32mvalue\x1b[0m'"
-	result := prettyprint.VarSingleQuote("variable", "value")
+// Tests for [VarSingleQuote] function.
+func Test_VarSingleQuote(t *testing.T) {
+	expected := fmt.Sprintf("%s '%s' is set to '%s'",
+		Cyan(IconInfo),
+		Cyan(testVariable),
+		Green(testValue),
+	)
+	result := VarSingleQuote(testVariable, testValue)
 	assert.Equal(t, expected, result)
 }
 
-func TestVarDoubleQuote(t *testing.T) {
-	expected := "\x1b[36m[i]\x1b[0m \"\x1b[36mvariable\x1b[0m\" is set to \"\x1b[32mvalue\x1b[0m\""
-	result := prettyprint.VarDoubleQuote("variable", "value")
-	assert.Equal(t, expected, result)
-}
-
-func TestVarQuoteDeprecated(t *testing.T) {
-	expected := "\x1b[36m[i]\x1b[0m \"\x1b[36mvariable\x1b[0m\" is set to \"\x1b[32mvalue\x1b[0m\""
-	result := prettyprint.VarQuote("variable", "value")
+// Tests for [VarQuote] function.
+func Test_VarQuote(t *testing.T) {
+	expected := fmt.Sprintf("%s \"%s\" is set to \"%s\"",
+		Cyan(IconInfo),
+		Cyan(testVariable),
+		Green(testValue),
+	)
+	result := VarQuote(testVariable, testValue)
 	assert.Equal(t, expected, result)
 }
