@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- build: upgrade Go to 1.27.5 and Go packages ([#4](https://github.com/engmtcdrm/go-prettyprint/pull/4))
+- build: upgraded Go to 1.27.5 and Go packages ([#4](https://github.com/engmtcdrm/go-prettyprint/pull/4))
 
 ## [v1.2.2] - 2026-07-15
 
