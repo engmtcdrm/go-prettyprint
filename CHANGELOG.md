@@ -7,18 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- build: upgraded Go to 1.27.5 and Go packages ([#4](https://github.com/engmtcdrm/go-prettyprint/pull/4))
+
 ## [v1.2.2] - 2026-07-15
 
 ### Changed
 
-- Upgrade Go to 1.26.5
-- Upgrade Go packages
+- build: Upgrade Go to 1.26.5
+- build: Upgrade Go packages
 
 ## [v1.2.1] - 2026-06-05
 
 ### Changed
 
-- Upgraded Go to 1.26.4
+- build: Upgraded Go to 1.26.4
 
 ## [v1.2.0] - 2025-09-04
 
