@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+tasks:
+  build:
+    desc: Build the application
+    cmds:
+      - echo "Size before build:"
+      - ls -la examples/examples
+      - ls -lh examples/examples
+      - go build --ldflags "-s -w" -o examples/examples ./examples
+      - echo -e "\nSize after build:"
+      - ls -la examples/examples
+      - ls -lh examples/examples
+    silent: true
+  check-build-files:
+    desc: Check build files
+    cmds:
+      - go list -f '{{`{{.GoFiles}}`}}' .
+  lint:
+    desc: Run linters
+    cmds:
+      - golangci-lint run --timeout 5m
+  run:
+    desc: Run the examples.go file using go run
+    cmds:
+      - go run ./examples/examples.go
+  run-exe:
+    desc: Run the compiled examples executable
+    cmds:
+      - ./examples/examples
+  test:
+    desc: Run tests
+    cmds:
+      - go test .
+  test-cover:
+    desc: Run tests with coverage
+    cmds:
+      - go test -coverprofile=coverage.out
+      - go tool cover -html=coverage.out -o coverage.html
+      - rm coverage.out
+    silent: true
+  test-v:
+    desc: Run tests with verbose output
+    cmds:
+      - go test . -v
+  upgrade-packages:
+    desc: Upgrade Go module dependencies to their latest versions
+    cmds:
+      - go get -u ./...
+      - go mod tidy
+    silent: true
