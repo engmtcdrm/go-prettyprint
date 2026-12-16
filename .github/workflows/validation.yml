@@ -1,0 +1,37 @@
+name: Run Linting and Tests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches:
+      - "main"
+    tags-ignore:
+      - "*" # Ignore all tags
+
+jobs:
+  validate-pr-title-and-commits:
+    name: Validate PR Title and Commit Messages
+    uses: ./.github/workflows/conventional-pr-commit-action.yml
+  lint:
+    name: Run Linter
+    uses: ./.github/workflows/lint-action.yml
+    with:
+      go-version: 1.27.5
+  test:
+    name: Run Tests
+    needs:
+      - validate-pr-title-and-commits
+      - lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: 1.27.5
+
+      - name: Run Tests
+        run: go test ./... -v

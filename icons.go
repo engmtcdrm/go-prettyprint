@@ -14,7 +14,8 @@ func Alert(msg string) string {
 	return Yellow(IconAlert) + " " + msg
 }
 
-// Alertf returns a string with a yellow exclamation icon and the given formatted message.
+// Alertf returns a string with a yellow exclamation icon and the given
+// formatted message.
 func Alertf(msg string, a ...any) string {
 	return Yellow(IconAlert) + " " + fmt.Sprintf(msg, a...)
 }
