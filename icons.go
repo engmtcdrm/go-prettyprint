@@ -3,10 +3,17 @@ package prettyprint
 import "fmt"
 
 var (
-	IconAlert    = "[!]" // IconAlert is the icon for an alerted message.
-	IconComplete = "[✓]" // IconComplete is the icon for a completed message.
-	IconFailed   = "[✗]" // IconFailed is the icon for a failed message.
-	IconInfo     = "[i]" // IconInfo is the icon for an informational message.
+	// IconAlert is the icon for an alerted message.
+	IconAlert = "[!]"
+
+	// IconComplete is the icon for a completed message.
+	IconComplete = "[✓]"
+
+	// IconFailed is the icon for a failed message.
+	IconFailed = "[✗]"
+
+	// IconInfo is the icon for an informational message.
+	IconInfo = "[i]"
 )
 
 // Alert returns a string with a yellow exclamation icon and the given message.
@@ -25,7 +32,8 @@ func Complete(msg string) string {
 	return Green(IconComplete) + " " + msg
 }
 
-// Completef returns a string with a green checkmark icon and the given formatted message.
+// Completef returns a string with a green checkmark icon and the given
+// formatted message.
 func Completef(msg string, a ...any) string {
 	return Green(IconComplete) + " " + fmt.Sprintf(msg, a...)
 }
@@ -55,7 +63,8 @@ func RedAlert(msg string) string {
 	return Red(IconAlert) + " " + msg
 }
 
-// RedAlertf returns a string with a red exclamation icon and the given formatted message.
+// RedAlertf returns a string with a red exclamation icon and the given
+// formatted message.
 func RedAlertf(msg string, a ...any) string {
 	return Red(IconAlert) + " " + fmt.Sprintf(msg, a...)
 }
@@ -65,12 +74,14 @@ func Var(variable string, value string) string {
 	return Info(Cyan(variable) + " is set to " + Green(value))
 }
 
-// VarDoubleQuote returns a string with the given variable and value, double quoted.
+// VarDoubleQuote returns a string with the given variable and value,
+// double quoted.
 func VarDoubleQuote(variable string, value string) string {
 	return Info(fmt.Sprintf("\"%s\" is set to \"%s\"", Cyan(variable), Green(value)))
 }
 
-// VarSingleQuote returns a string with the given variable and value, single quoted.
+// VarSingleQuote returns a string with the given variable and value, single
+// quoted.
 func VarSingleQuote(variable string, value string) string {
 	return Info(fmt.Sprintf("'%s' is set to '%s'", Cyan(variable), Green(value)))
 }
