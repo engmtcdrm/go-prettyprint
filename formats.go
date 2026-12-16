@@ -7,7 +7,8 @@ import (
 )
 
 // Bold formats using the default formats for its operands and returns the
-// resulting string in bold. Spaces are added between operands when neither is a string.
+// resulting string in bold. Spaces are added between operands when neither is a
+// string.
 func Bold(a ...any) string {
 	return ansi.Bold + fmt.Sprint(a...) + ansi.Reset
 }
@@ -19,7 +20,8 @@ func Boldf(format string, a ...any) string {
 }
 
 // Dim formats using the default formats for its operands and returns the
-// resulting string in dim. Spaces are added between operands when neither is a string.
+// resulting string in dim. Spaces are added between operands when neither is a
+// string.
 func Dim(a ...any) string {
 	return ansi.Dim + fmt.Sprint(a...) + ansi.Reset
 }
@@ -31,7 +33,8 @@ func Dimf(format string, a ...any) string {
 }
 
 // Italic formats using the default formats for its operands and returns the
-// resulting string in italic. Spaces are added between operands when neither is a string.
+// resulting string in italic. Spaces are added between operands when neither is
+// a string.
 func Italic(a ...any) string {
 	return ansi.Italic + fmt.Sprint(a...) + ansi.Reset
 }
@@ -43,7 +46,8 @@ func Italicf(format string, a ...any) string {
 }
 
 // Underline formats using the default formats for its operands and returns the
-// resulting string underlined. Spaces are added between operands when neither is a string.
+// resulting string underlined. Spaces are added between operands when neither
+// is a string.
 func Underline(a ...any) string {
 	return ansi.Underline + fmt.Sprint(a...) + ansi.Reset
 }
@@ -55,8 +59,8 @@ func Underlinef(format string, a ...any) string {
 }
 
 // Reverse formats using the default formats for its operands and returns the
-// resulting string with reversed foreground and background. Spaces are added between
-// operands when neither is a string.
+// resulting string with reversed foreground and background. Spaces are added
+// between operands when neither is a string.
 func Reverse(a ...any) string {
 	return ansi.Reverse + fmt.Sprint(a...) + ansi.Reset
 }
@@ -80,21 +84,23 @@ func Strikef(format string, a ...any) string {
 	return ansi.Strike + fmt.Sprintf(format, a...) + ansi.Reset
 }
 
-// DoubleUnderline formats using the default formats for its operands and returns the
-// resulting string with a double underline. Spaces are added between
-// operands when neither is a string.
+// DoubleUnderline formats using the default formats for its operands and
+// returns the resulting string with a double underline. Spaces are added
+// between operands when neither is a string.
 func DoubleUnderline(a ...any) string {
 	return ansi.DoubleUnderline + fmt.Sprint(a...) + ansi.Reset
 }
 
-// DoubleUnderlinef formats according to a format specifier and returns the resulting
+// DoubleUnderlinef formats according to a format specifier and returns the
+// resulting
 // string with a double underline.
 func DoubleUnderlinef(format string, a ...any) string {
 	return ansi.DoubleUnderline + fmt.Sprintf(format, a...) + ansi.Reset
 }
 
-// Format applies the given formatting functions to the message in order and returns the resulting string.
-// If no formatting functions are provided, the original message is returned.
+// Format applies the given formatting functions to the message in order and
+// returns the resulting string. If no formatting functions are provided, the
+// original message is returned.
 func Format(msg string, a ...func(...any) string) string {
 	if len(a) == 0 {
 		return msg
