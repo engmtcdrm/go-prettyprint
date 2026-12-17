@@ -9,112 +9,112 @@ import (
 
 // Tests for [IntenseBlack] function.
 func Test_IntenseBlack(t *testing.T) {
-	expected := ansi.IntenseBlack + inputStr + ansi.Default
-	result := IntenseBlack(inputStr)
+	expected := ansi.IntenseBlack + testInputStr + ansi.Default
+	result := IntenseBlack(testInputStr)
 	assert.Equal(t, expected, result)
 }
 
 // Tests for [IntenseBlackf] function.
 func Test_IntenseBlackf(t *testing.T) {
 	expected := ansi.IntenseBlack + expectedStrAll + ansi.Default
-	result := IntenseBlackf("%s %d", inputStr, inputInt)
+	result := IntenseBlackf("%s %d", testInputStr, testInputInt)
 	assert.Equal(t, expected, result)
 }
 
 // Tests for [IntenseBlue] function.
 func Test_IntenseBlue(t *testing.T) {
-	expected := ansi.IntenseBlue + inputStr + ansi.Default
-	result := IntenseBlue(inputStr)
+	expected := ansi.IntenseBlue + testInputStr + ansi.Default
+	result := IntenseBlue(testInputStr)
 	assert.Equal(t, expected, result)
 }
 
 // Tests for [IntenseBluef] function.
 func Test_IntenseBluef(t *testing.T) {
 	expected := ansi.IntenseBlue + expectedStrAll + ansi.Default
-	result := IntenseBluef("%s %d", inputStr, inputInt)
+	result := IntenseBluef("%s %d", testInputStr, testInputInt)
 	assert.Equal(t, expected, result)
 }
 
 // Tests for [IntenseCyan] function.
 func Test_IntenseCyan(t *testing.T) {
-	expected := ansi.IntenseCyan + inputStr + ansi.Default
-	result := IntenseCyan(inputStr)
+	expected := ansi.IntenseCyan + testInputStr + ansi.Default
+	result := IntenseCyan(testInputStr)
 	assert.Equal(t, expected, result)
 }
 
 // Tests for [IntenseCyanf] function.
 func Test_IntenseCyanf(t *testing.T) {
 	expected := ansi.IntenseCyan + expectedStrAll + ansi.Default
-	result := IntenseCyanf("%s %d", inputStr, inputInt)
+	result := IntenseCyanf("%s %d", testInputStr, testInputInt)
 	assert.Equal(t, expected, result)
 }
 
 // Tests for [IntenseGreen] function.
 func Test_IntenseGreen(t *testing.T) {
-	expected := ansi.IntenseGreen + inputStr + ansi.Default
-	result := IntenseGreen(inputStr)
+	expected := ansi.IntenseGreen + testInputStr + ansi.Default
+	result := IntenseGreen(testInputStr)
 	assert.Equal(t, expected, result)
 }
 
 // Tests for [IntenseGreenf] function.
 func Test_IntenseGreenf(t *testing.T) {
 	expected := ansi.IntenseGreen + expectedStrAll + ansi.Default
-	result := IntenseGreenf("%s %d", inputStr, inputInt)
+	result := IntenseGreenf("%s %d", testInputStr, testInputInt)
 	assert.Equal(t, expected, result)
 }
 
 // Tests for [IntenseMagenta] function.
 func Test_IntenseMagenta(t *testing.T) {
-	expected := ansi.IntenseMagenta + inputStr + ansi.Default
-	result := IntenseMagenta(inputStr)
+	expected := ansi.IntenseMagenta + testInputStr + ansi.Default
+	result := IntenseMagenta(testInputStr)
 	assert.Equal(t, expected, result)
 }
 
 // Tests for [IntenseMagentaf] function.
 func Test_IntenseMagentaf(t *testing.T) {
 	expected := ansi.IntenseMagenta + expectedStrAll + ansi.Default
-	result := IntenseMagentaf("%s %d", inputStr, inputInt)
+	result := IntenseMagentaf("%s %d", testInputStr, testInputInt)
 	assert.Equal(t, expected, result)
 }
 
 // Tests for [IntenseRed] function.
 func Test_IntenseRed(t *testing.T) {
-	expected := ansi.IntenseRed + inputStr + ansi.Default
-	result := IntenseRed(inputStr)
+	expected := ansi.IntenseRed + testInputStr + ansi.Default
+	result := IntenseRed(testInputStr)
 	assert.Equal(t, expected, result)
 }
 
 // Tests for [IntenseRedf] function.
 func Test_IntenseRedf(t *testing.T) {
 	expected := ansi.IntenseRed + expectedStrAll + ansi.Default
-	result := IntenseRedf("%s %d", inputStr, inputInt)
+	result := IntenseRedf("%s %d", testInputStr, testInputInt)
 	assert.Equal(t, expected, result)
 }
 
 // Tests for [IntenseWhite] function.
 func Test_IntenseWhite(t *testing.T) {
-	expected := ansi.IntenseWhite + inputStr + ansi.Default
-	result := IntenseWhite(inputStr)
+	expected := ansi.IntenseWhite + testInputStr + ansi.Default
+	result := IntenseWhite(testInputStr)
 	assert.Equal(t, expected, result)
 }
 
 // Tests for [IntenseWhitef] function.
 func Test_IntenseWhitef(t *testing.T) {
 	expected := ansi.IntenseWhite + expectedStrAll + ansi.Default
-	result := IntenseWhitef("%s %d", inputStr, inputInt)
+	result := IntenseWhitef("%s %d", testInputStr, testInputInt)
 	assert.Equal(t, expected, result)
 }
 
 // Tests for [IntenseYellow] function.
 func Test_IntenseYellow(t *testing.T) {
-	expected := ansi.IntenseYellow + inputStr + ansi.Default
-	result := IntenseYellow(inputStr)
+	expected := ansi.IntenseYellow + testInputStr + ansi.Default
+	result := IntenseYellow(testInputStr)
 	assert.Equal(t, expected, result)
 }
 
 // Tests for [IntenseYellowf] function.
 func Test_IntenseYellowf(t *testing.T) {
 	expected := ansi.IntenseYellow + expectedStrAll + ansi.Default
-	result := IntenseYellowf("%s %d", inputStr, inputInt)
+	result := IntenseYellowf("%s %d", testInputStr, testInputInt)
 	assert.Equal(t, expected, result)
 }

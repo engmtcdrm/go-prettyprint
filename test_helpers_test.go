@@ -3,8 +3,8 @@ package prettyprint
 import "fmt"
 
 const (
-	inputInt = 123
-	inputStr = "test"
+	testInputInt = 123
+	testInputStr = "test"
 )
 
-var expectedStrAll = fmt.Sprintf("%s %d", inputStr, inputInt)
+var expectedStrAll = fmt.Sprintf("%s %d", testInputStr, testInputInt)
