@@ -1,19 +1,11 @@
 package prettyprint
 
 import (
-	"fmt"
 	"testing"
 
 	"github.com/engmtcdrm/go-ansi"
 	"github.com/stretchr/testify/assert"
 )
-
-const (
-	inputStr = "test"
-	inputInt = 123
-)
-
-var expectedStrAll = fmt.Sprintf("%s %d", inputStr, inputInt)
 
 // Tests for [Black] function.
 func Test_Black(t *testing.T) {
