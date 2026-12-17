@@ -24,7 +24,7 @@ func Test_Blackf(t *testing.T) {
 // Tests for [Blue] function.
 func Test_Blue(t *testing.T) {
 	expected := ansi.Blue + inputStr + ansi.Default
-	result := Blue("test")
+	result := Blue(inputStr)
 	assert.Equal(t, expected, result)
 }
 
@@ -38,7 +38,7 @@ func Test_Bluef(t *testing.T) {
 // Tests for [Cyan] function.
 func Test_Cyan(t *testing.T) {
 	expected := ansi.Cyan + inputStr + ansi.Default
-	result := Cyan("test")
+	result := Cyan(inputStr)
 	assert.Equal(t, expected, result)
 }
 
@@ -66,7 +66,7 @@ func Test_Greenf(t *testing.T) {
 // Tests for [Magenta] function.
 func Test_Magenta(t *testing.T) {
 	expected := ansi.Magenta + inputStr + ansi.Default
-	result := Magenta("test")
+	result := Magenta(inputStr)
 	assert.Equal(t, expected, result)
 }
 
@@ -94,7 +94,7 @@ func Test_Redf(t *testing.T) {
 // Tests for [White] function.
 func Test_White(t *testing.T) {
 	expected := ansi.White + inputStr + ansi.Default
-	result := White("test")
+	result := White(inputStr)
 	assert.Equal(t, expected, result)
 }
 
@@ -108,7 +108,7 @@ func Test_Whitef(t *testing.T) {
 // Tests for [Yellow] function.
 func Test_Yellow(t *testing.T) {
 	expected := ansi.Yellow + inputStr + ansi.Default
-	result := Yellow("test")
+	result := Yellow(inputStr)
 	assert.Equal(t, expected, result)
 }
 

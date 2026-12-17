@@ -64,28 +64,28 @@ func Test_Fg24Bitf(t *testing.T) {
 // Tests for [Fg24Bitf] function with invalid color values.
 func Test_Fg24BitfInvalidColor(t *testing.T) {
 	// Test with R value > 255 (should return plain text)
-	result := Fg24Bitf(256, 128, 64, "test %d", 123)
-	assert.Equal(t, "test 123", result)
+	result := Fg24Bitf(256, 128, 64, "%s %d", inputStr, inputInt)
+	assert.Equal(t, expectedStrAll, result)
 
 	// Test with G value > 255 (should return plain text)
-	result = Fg24Bitf(255, 256, 64, "test %d", 123)
-	assert.Equal(t, "test 123", result)
+	result = Fg24Bitf(255, 256, 64, "%s %d", inputStr, inputInt)
+	assert.Equal(t, expectedStrAll, result)
 
 	// Test with B value > 255 (should return plain text)
-	result = Fg24Bitf(255, 128, 256, "test %d", 123)
-	assert.Equal(t, "test 123", result)
+	result = Fg24Bitf(255, 128, 256, "%s %d", inputStr, inputInt)
+	assert.Equal(t, expectedStrAll, result)
 
 	// Test with negative R value (should return plain text)
-	result = Fg24Bitf(-1, 128, 64, "test %d", 123)
-	assert.Equal(t, "test 123", result)
+	result = Fg24Bitf(-1, 128, 64, "%s %d", inputStr, inputInt)
+	assert.Equal(t, expectedStrAll, result)
 
 	// Test with negative G value (should return plain text)
-	result = Fg24Bitf(255, -1, 64, "test %d", 123)
-	assert.Equal(t, "test 123", result)
+	result = Fg24Bitf(255, -1, 64, "%s %d", inputStr, inputInt)
+	assert.Equal(t, expectedStrAll, result)
 
 	// Test with negative B value (should return plain text)
-	result = Fg24Bitf(255, 128, -1, "test %d", 123)
-	assert.Equal(t, "test 123", result)
+	result = Fg24Bitf(255, 128, -1, "%s %d", inputStr, inputInt)
+	assert.Equal(t, expectedStrAll, result)
 }
 
 // Tests for [Fg8Bit] function.
@@ -129,10 +129,10 @@ func Test_Fg8Bitf(t *testing.T) {
 // Tests for [Fg8Bitf] function with invalid color values.
 func Test_Fg8BitfInvalidColor(t *testing.T) {
 	// Test with color value > 255 (should return plain text)
-	result := Fg8Bitf(256, "test %d", 123)
-	assert.Equal(t, "test 123", result)
+	result := Fg8Bitf(256, "%s %d", inputStr, inputInt)
+	assert.Equal(t, expectedStrAll, result)
 
 	// Test with negative color value (should return plain text)
-	result = Fg8Bitf(-1, "test %d", 123)
-	assert.Equal(t, "test 123", result)
+	result = Fg8Bitf(-1, "%s %d", inputStr, inputInt)
+	assert.Equal(t, expectedStrAll, result)
 }

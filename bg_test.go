@@ -17,7 +17,7 @@ func Test_BlackBg(t *testing.T) {
 // Tests for [BlackBgf] function.
 func Test_BlackBgf(t *testing.T) {
 	expected := ansi.BlackBg + expectedStrAll + ansi.DefaultBg
-	result := BlackBgf("test %d", 123)
+	result := BlackBgf("%s %d", inputStr, inputInt)
 	assert.Equal(t, expected, result)
 }
 
@@ -31,7 +31,7 @@ func Test_BlueBg(t *testing.T) {
 // Tests for [BlueBgf] function.
 func Test_BlueBgf(t *testing.T) {
 	expected := ansi.BlueBg + expectedStrAll + ansi.DefaultBg
-	result := BlueBgf("test %d", 123)
+	result := BlueBgf("%s %d", inputStr, inputInt)
 	assert.Equal(t, expected, result)
 }
 
@@ -45,7 +45,7 @@ func Test_CyanBg(t *testing.T) {
 // Tests for [CyanBgf] function.
 func Test_CyanBgf(t *testing.T) {
 	expected := ansi.CyanBg + expectedStrAll + ansi.DefaultBg
-	result := CyanBgf("test %d", 123)
+	result := CyanBgf("%s %d", inputStr, inputInt)
 	assert.Equal(t, expected, result)
 }
 
@@ -59,7 +59,7 @@ func Test_GreenBg(t *testing.T) {
 // Tests for [GreenBgf] function.
 func Test_GreenBgf(t *testing.T) {
 	expected := ansi.GreenBg + expectedStrAll + ansi.DefaultBg
-	result := GreenBgf("test %d", 123)
+	result := GreenBgf("%s %d", inputStr, inputInt)
 	assert.Equal(t, expected, result)
 }
 
@@ -73,7 +73,7 @@ func Test_MagentaBg(t *testing.T) {
 // Tests for [MagentaBgf] function.
 func Test_MagentaBgf(t *testing.T) {
 	expected := ansi.MagentaBg + expectedStrAll + ansi.DefaultBg
-	result := MagentaBgf("test %d", 123)
+	result := MagentaBgf("%s %d", inputStr, inputInt)
 	assert.Equal(t, expected, result)
 }
 
@@ -87,7 +87,7 @@ func Test_RedBg(t *testing.T) {
 // Tests for [RedBgf] function.
 func Test_RedBgf(t *testing.T) {
 	expected := ansi.RedBg + expectedStrAll + ansi.DefaultBg
-	result := RedBgf("test %d", 123)
+	result := RedBgf("%s %d", inputStr, inputInt)
 	assert.Equal(t, expected, result)
 }
 
@@ -101,7 +101,7 @@ func Test_WhiteBg(t *testing.T) {
 // Tests for [WhiteBgf] function.
 func Test_WhiteBgf(t *testing.T) {
 	expected := ansi.WhiteBg + expectedStrAll + ansi.DefaultBg
-	result := WhiteBgf("test %d", 123)
+	result := WhiteBgf("%s %d", inputStr, inputInt)
 	assert.Equal(t, expected, result)
 }
 
@@ -115,6 +115,6 @@ func Test_YellowBg(t *testing.T) {
 // Tests for [YellowBgf] function.
 func Test_YellowBgf(t *testing.T) {
 	expected := ansi.YellowBg + expectedStrAll + ansi.DefaultBg
-	result := YellowBgf("test %d", 123)
+	result := YellowBgf("%s %d", inputStr, inputInt)
 	assert.Equal(t, expected, result)
 }
