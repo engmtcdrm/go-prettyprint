@@ -17,12 +17,12 @@ func Test_Fg24Bit(t *testing.T) {
 // Tests for [Fg24Bit] function with boundary color values.
 func Test_Fg24BitBoundaryValues(t *testing.T) {
 	// Test with all values 0 (should work)
-	result := Fg24Bit(0, 0, 0, "test")
+	result := Fg24Bit(0, 0, 0, testInputStr)
 	expected := "\x1b[38;2;0;0;0m" + testInputStr + ansi.Default
 	assert.Equal(t, expected, result)
 
 	// Test with all values 255 (should work)
-	result = Fg24Bit(255, 255, 255, "test")
+	result = Fg24Bit(255, 255, 255, testInputStr)
 	expected = "\x1b[38;2;255;255;255m" + testInputStr + ansi.Default
 	assert.Equal(t, expected, result)
 }
@@ -30,28 +30,28 @@ func Test_Fg24BitBoundaryValues(t *testing.T) {
 // Tests for [Fg24Bit] function with invalid color values.
 func Test_Fg24BitInvalidColor(t *testing.T) {
 	// Test with R value > 255 (should return plain text)
-	result := Fg24Bit(256, 128, 64, "test")
-	assert.Equal(t, "test", result)
+	result := Fg24Bit(256, 128, 64, testInputStr)
+	assert.Equal(t, testInputStr, result)
 
 	// Test with G value > 255 (should return plain text)
-	result = Fg24Bit(255, 256, 64, "test")
-	assert.Equal(t, "test", result)
+	result = Fg24Bit(255, 256, 64, testInputStr)
+	assert.Equal(t, testInputStr, result)
 
 	// Test with B value > 255 (should return plain text)
-	result = Fg24Bit(255, 128, 256, "test")
-	assert.Equal(t, "test", result)
+	result = Fg24Bit(255, 128, 256, testInputStr)
+	assert.Equal(t, testInputStr, result)
 
 	// Test with negative R value (should return plain text)
-	result = Fg24Bit(-1, 128, 64, "test")
-	assert.Equal(t, "test", result)
+	result = Fg24Bit(-1, 128, 64, testInputStr)
+	assert.Equal(t, testInputStr, result)
 
 	// Test with negative G value (should return plain text)
-	result = Fg24Bit(255, -1, 64, "test")
-	assert.Equal(t, "test", result)
+	result = Fg24Bit(255, -1, 64, testInputStr)
+	assert.Equal(t, testInputStr, result)
 
 	// Test with negative B value (should return plain text)
-	result = Fg24Bit(255, 128, -1, "test")
-	assert.Equal(t, "test", result)
+	result = Fg24Bit(255, 128, -1, testInputStr)
+	assert.Equal(t, testInputStr, result)
 }
 
 // Tests for [Fg24Bitf] function.
@@ -98,12 +98,12 @@ func Test_Fg8Bit(t *testing.T) {
 // Tests for [Fg8Bit] function with boundary color values.
 func Test_Fg8BitBoundaryValues(t *testing.T) {
 	// Test with color value 0 (should work)
-	result := Fg8Bit(0, "test")
+	result := Fg8Bit(0, testInputStr)
 	expected := "\x1b[38;5;0m" + testInputStr + ansi.Default
 	assert.Equal(t, expected, result)
 
 	// Test with color value 255 (should work)
-	result = Fg8Bit(255, "test")
+	result = Fg8Bit(255, testInputStr)
 	expected = "\x1b[38;5;255m" + testInputStr + ansi.Default
 	assert.Equal(t, expected, result)
 }
@@ -111,12 +111,12 @@ func Test_Fg8BitBoundaryValues(t *testing.T) {
 // Tests for [Fg8Bit] function with invalid color values.
 func Test_Fg8BitInvalidColor(t *testing.T) {
 	// Test with color value > 255 (should return plain text)
-	result := Fg8Bit(256, "test")
-	assert.Equal(t, "test", result)
+	result := Fg8Bit(256, testInputStr)
+	assert.Equal(t, testInputStr, result)
 
 	// Test with negative color value (should return plain text)
-	result = Fg8Bit(-1, "test")
-	assert.Equal(t, "test", result)
+	result = Fg8Bit(-1, testInputStr)
+	assert.Equal(t, testInputStr, result)
 }
 
 // Tests for [Fg8Bitf] function.

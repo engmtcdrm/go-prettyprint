@@ -9,18 +9,21 @@ import (
 
 // Tests for [Format] function.
 func Test_Format(t *testing.T) {
-	// Test with no formatting functions
-	result := Format("test")
-	assert.Equal(t, "test", result)
+	t.Run("should return unformatted string when no formatting functions are provided", func(t *testing.T) {
+		result := Format(testInputStr)
+		assert.Equal(t, testInputStr, result)
+	})
 
-	// Test with single formatting function
-	result = Format("test", Bold)
-	expected := ansi.Bold + "test" + ansi.ResetIntensity
-	assert.Equal(t, expected, result)
+	t.Run("should apply single formatting function correctly", func(t *testing.T) {
+		result := Format(testInputStr, Bold)
+		expected := ansi.Bold + testInputStr + ansi.ResetIntensity
+		assert.Equal(t, expected, result)
+	})
 
-	// Test with multiple formatting functions
-	result = Format("test", Bold, Red)
-	// This should apply Bold first, then Red to the result
-	expected = ansi.Bold + ansi.Red + "test" + ansi.Default + ansi.ResetIntensity
-	assert.Equal(t, expected, result)
+	t.Run("should apply multiple formatting functions correctly", func(t *testing.T) {
+		result := Format(testInputStr, Bold, Red)
+		// This should apply Bold first, then Red to the result
+		expected := ansi.Bold + ansi.Red + testInputStr + ansi.Default + ansi.ResetIntensity
+		assert.Equal(t, expected, result)
+	})
 }
