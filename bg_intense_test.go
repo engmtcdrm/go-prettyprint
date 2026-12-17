@@ -21,48 +21,6 @@ func Test_IntenseBlackBgf(t *testing.T) {
 	assert.Equal(t, expected, result)
 }
 
-// Tests for [IntenseRedBg] function.
-func Test_IntenseRedBg(t *testing.T) {
-	expected := ansi.IntenseRedBg + inputStr + ansi.DefaultBg
-	result := IntenseRedBg(inputStr)
-	assert.Equal(t, expected, result)
-}
-
-// Tests for [IntenseRedBgf] function.
-func Test_IntenseRedBgf(t *testing.T) {
-	expected := ansi.IntenseRedBg + expectedStrAll + ansi.DefaultBg
-	result := IntenseRedBgf("test %d", 123)
-	assert.Equal(t, expected, result)
-}
-
-// Tests for [IntenseGreenBg] function.
-func Test_IntenseGreenBg(t *testing.T) {
-	expected := ansi.IntenseGreenBg + inputStr + ansi.DefaultBg
-	result := IntenseGreenBg(inputStr)
-	assert.Equal(t, expected, result)
-}
-
-// Tests for [IntenseGreenBgf] function.
-func Test_IntenseGreenBgf(t *testing.T) {
-	expected := ansi.IntenseGreenBg + expectedStrAll + ansi.DefaultBg
-	result := IntenseGreenBgf("test %d", 123)
-	assert.Equal(t, expected, result)
-}
-
-// Tests for [IntenseYellowBg] function.
-func Test_IntenseYellowBg(t *testing.T) {
-	expected := ansi.IntenseYellowBg + inputStr + ansi.DefaultBg
-	result := IntenseYellowBg(inputStr)
-	assert.Equal(t, expected, result)
-}
-
-// Tests for [IntenseYellowBgf] function.
-func Test_IntenseYellowBgf(t *testing.T) {
-	expected := ansi.IntenseYellowBg + expectedStrAll + ansi.DefaultBg
-	result := IntenseYellowBgf("test %d", 123)
-	assert.Equal(t, expected, result)
-}
-
 // Tests for [IntenseBlueBg] function.
 func Test_IntenseBlueBg(t *testing.T) {
 	expected := ansi.IntenseBlueBg + inputStr + ansi.DefaultBg
@@ -74,20 +32,6 @@ func Test_IntenseBlueBg(t *testing.T) {
 func Test_IntenseBlueBgf(t *testing.T) {
 	expected := ansi.IntenseBlueBg + expectedStrAll + ansi.DefaultBg
 	result := IntenseBlueBgf("test %d", 123)
-	assert.Equal(t, expected, result)
-}
-
-// Tests for [IntenseMagentaBg] function.
-func Test_IntenseMagentaBg(t *testing.T) {
-	expected := ansi.IntenseMagentaBg + inputStr + ansi.DefaultBg
-	result := IntenseMagentaBg(inputStr)
-	assert.Equal(t, expected, result)
-}
-
-// Tests for [IntenseMagentaBgf] function.
-func Test_IntenseMagentaBgf(t *testing.T) {
-	expected := ansi.IntenseMagentaBg + expectedStrAll + ansi.DefaultBg
-	result := IntenseMagentaBgf("test %d", 123)
 	assert.Equal(t, expected, result)
 }
 
@@ -105,6 +49,48 @@ func Test_IntenseCyanBgf(t *testing.T) {
 	assert.Equal(t, expected, result)
 }
 
+// Tests for [IntenseGreenBg] function.
+func Test_IntenseGreenBg(t *testing.T) {
+	expected := ansi.IntenseGreenBg + inputStr + ansi.DefaultBg
+	result := IntenseGreenBg(inputStr)
+	assert.Equal(t, expected, result)
+}
+
+// Tests for [IntenseGreenBgf] function.
+func Test_IntenseGreenBgf(t *testing.T) {
+	expected := ansi.IntenseGreenBg + expectedStrAll + ansi.DefaultBg
+	result := IntenseGreenBgf("test %d", 123)
+	assert.Equal(t, expected, result)
+}
+
+// Tests for [IntenseMagentaBg] function.
+func Test_IntenseMagentaBg(t *testing.T) {
+	expected := ansi.IntenseMagentaBg + inputStr + ansi.DefaultBg
+	result := IntenseMagentaBg(inputStr)
+	assert.Equal(t, expected, result)
+}
+
+// Tests for [IntenseMagentaBgf] function.
+func Test_IntenseMagentaBgf(t *testing.T) {
+	expected := ansi.IntenseMagentaBg + expectedStrAll + ansi.DefaultBg
+	result := IntenseMagentaBgf("test %d", 123)
+	assert.Equal(t, expected, result)
+}
+
+// Tests for [IntenseRedBg] function.
+func Test_IntenseRedBg(t *testing.T) {
+	expected := ansi.IntenseRedBg + inputStr + ansi.DefaultBg
+	result := IntenseRedBg(inputStr)
+	assert.Equal(t, expected, result)
+}
+
+// Tests for [IntenseRedBgf] function.
+func Test_IntenseRedBgf(t *testing.T) {
+	expected := ansi.IntenseRedBg + expectedStrAll + ansi.DefaultBg
+	result := IntenseRedBgf("test %d", 123)
+	assert.Equal(t, expected, result)
+}
+
 // Tests for [IntenseWhiteBg] function.
 func Test_IntenseWhiteBg(t *testing.T) {
 	expected := ansi.IntenseWhiteBg + inputStr + ansi.DefaultBg
@@ -116,5 +102,19 @@ func Test_IntenseWhiteBg(t *testing.T) {
 func Test_IntenseWhiteBgf(t *testing.T) {
 	expected := ansi.IntenseWhiteBg + expectedStrAll + ansi.DefaultBg
 	result := IntenseWhiteBgf("test %d", 123)
+	assert.Equal(t, expected, result)
+}
+
+// Tests for [IntenseYellowBg] function.
+func Test_IntenseYellowBg(t *testing.T) {
+	expected := ansi.IntenseYellowBg + inputStr + ansi.DefaultBg
+	result := IntenseYellowBg(inputStr)
+	assert.Equal(t, expected, result)
+}
+
+// Tests for [IntenseYellowBgf] function.
+func Test_IntenseYellowBgf(t *testing.T) {
+	expected := ansi.IntenseYellowBg + expectedStrAll + ansi.DefaultBg
+	result := IntenseYellowBgf("test %d", 123)
 	assert.Equal(t, expected, result)
 }
