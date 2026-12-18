@@ -27,7 +27,7 @@ go get github.com/engmtcdrm/go-prettyprint
 Run tests by running:
 
 ```bash
-go test github.com/engmtcdrm/go-prettyprint
+go test github.com/engmtcdrm/go-prettyprint/v2
 ```
 
 ## Usage
@@ -35,7 +35,7 @@ go test github.com/engmtcdrm/go-prettyprint
 Using the alias `pp` makes using the package less verbose.
 
 ```go
-import pp "github.com/engmtcdrm/go-prettyprint"
+import pp "github.com/engmtcdrm/go-prettyprint/v2"
 ```
 
 ## Index

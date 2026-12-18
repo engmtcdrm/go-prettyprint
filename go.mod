@@ -1,4 +1,4 @@
-module github.com/engmtcdrm/go-prettyprint
+module github.com/engmtcdrm/go-prettyprint/v2
 
 go 1.27.5
 
