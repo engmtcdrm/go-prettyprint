@@ -3,7 +3,7 @@ package prettyprint_test
 import (
 	"testing"
 
-	pp "github.com/engmtcdrm/go-prettyprint"
+	pp "github.com/engmtcdrm/go-prettyprint/v2"
 	"github.com/stretchr/testify/assert"
 )
 

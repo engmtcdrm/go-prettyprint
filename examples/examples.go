@@ -4,7 +4,7 @@ package main
 import (
 	"fmt"
 
-	pp "github.com/engmtcdrm/go-prettyprint"
+	pp "github.com/engmtcdrm/go-prettyprint/v2"
 )
 
 func main() {
