@@ -996,15 +996,6 @@ func VarDoubleQuote(variable string, value string) string
 
 VarDoubleQuote returns a string with the given variable and value, double quoted.
 
-<a name="VarQuote"></a>
-## func [VarQuote](<https://github.com/engmtcdrm/go-prettyprint/blob/main/icons.go#L79>)
-
-```go
-func VarQuote(variable string, value string) string
-```
-
-VarQuote returns a string with the given variable and value, double quoted. Deprecated: use VarDoubleQuote instead.
-
 <a name="VarSingleQuote"></a>
 ## func [VarSingleQuote](<https://github.com/engmtcdrm/go-prettyprint/blob/main/icons.go#L68>)
 
