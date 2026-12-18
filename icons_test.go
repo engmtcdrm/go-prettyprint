@@ -97,10 +97,3 @@ func TestVarSingleQuote(t *testing.T) {
 	result := prettyprint.VarSingleQuote("variable", "value")
 	assert.Equal(t, expected, result)
 }
-
-// Tests for [prettyprint.VarQuote] function.
-func TestVarQuoteDeprecated(t *testing.T) {
-	expected := "\x1b[36m[i]\x1b[0m \"\x1b[36mvariable\x1b[0m\" is set to \"\x1b[32mvalue\x1b[0m\""
-	result := prettyprint.VarQuote("variable", "value")
-	assert.Equal(t, expected, result)
-}
