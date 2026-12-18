@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- **Breaking** refactor: remove deprecated functions ([#8](https://github.com/engmtcdrm/go-prettyprint/pull/8))
+- **Breaking:** refactor: remove deprecated functions ([#8](https://github.com/engmtcdrm/go-prettyprint/pull/8))
 
 ## [v1.2.2] - 2026-07-15
 
