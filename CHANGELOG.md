@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - build: upgraded Go to 1.27.5 and Go packages ([#4](https://github.com/engmtcdrm/go-prettyprint/pull/4))
+- **Breaking:** refactor: ANSI reset sequence handling ([#9](https://github.com/engmtcdrm/go-prettyprint/pull/9))
 
 ### Removed
 
