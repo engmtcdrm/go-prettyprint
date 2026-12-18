@@ -27,7 +27,7 @@ go get github.com/engmtcdrm/go-prettyprint
 Run tests by running:
 
 ```bash
-go test github.com/engmtcdrm/go-prettyprint
+go test github.com/engmtcdrm/go-prettyprint/v2
 ```
 
 ## Usage
@@ -35,7 +35,7 @@ go test github.com/engmtcdrm/go-prettyprint
 Using the alias `pp` makes using the package less verbose.
 
 ```go
-import pp "github.com/engmtcdrm/go-prettyprint"
+import pp "github.com/engmtcdrm/go-prettyprint/v2"
 ```
 
 ## Index
@@ -995,15 +995,6 @@ func VarDoubleQuote(variable string, value string) string
 ```
 
 VarDoubleQuote returns a string with the given variable and value, double quoted.
-
-<a name="VarQuote"></a>
-## func [VarQuote](<https://github.com/engmtcdrm/go-prettyprint/blob/main/icons.go#L79>)
-
-```go
-func VarQuote(variable string, value string) string
-```
-
-VarQuote returns a string with the given variable and value, double quoted. Deprecated: use VarDoubleQuote instead.
 
 <a name="VarSingleQuote"></a>
 ## func [VarSingleQuote](<https://github.com/engmtcdrm/go-prettyprint/blob/main/icons.go#L68>)
