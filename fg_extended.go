@@ -18,7 +18,7 @@ func Fg24Bit(r int, g int, b int, a ...any) string {
 		return fmt.Sprint(a...)
 	}
 
-	return fgColor + fmt.Sprint(a...) + ansi.Default
+	return wrap(fgColor, ansi.Default, fmt.Sprint(a...))
 }
 
 // Fg24Bitf formats according to a format specifier and returns the resulting
@@ -32,7 +32,7 @@ func Fg24Bitf(r int, g int, b int, format string, a ...any) string {
 		return fmt.Sprintf(format, a...)
 	}
 
-	return fgColor + fmt.Sprintf(format, a...) + ansi.Default
+	return wrap(fgColor, ansi.Default, fmt.Sprintf(format, a...))
 }
 
 // Fg8Bit formats using the default formats for its operands and returns the
@@ -47,7 +47,7 @@ func Fg8Bit(color int, a ...any) string {
 		return fmt.Sprint(a...)
 	}
 
-	return fgColor + fmt.Sprint(a...) + ansi.Default
+	return wrap(fgColor, ansi.Default, fmt.Sprint(a...))
 }
 
 // Fg8Bitf formats according to a format specifier and returns the resulting
@@ -61,5 +61,5 @@ func Fg8Bitf(color int, format string, a ...any) string {
 		return fmt.Sprintf(format, a...)
 	}
 
-	return fgColor + fmt.Sprintf(format, a...) + ansi.Default
+	return wrap(fgColor, ansi.Default, fmt.Sprintf(format, a...))
 }

@@ -1,6 +1,9 @@
 package prettyprint
 
-import "slices"
+import (
+	"slices"
+	"strings"
+)
 
 // Format applies the formatting functions to the message in reverse order,
 // so the first function is the outermost wrapper. If no formatting functions
@@ -16,4 +19,11 @@ func Format(msg string, styles ...func(...any) string) string {
 	}
 
 	return result
+}
+
+// wrap surrounds the string s with start and end, and ensures that any
+// occurrences of end within s are properly escaped by inserting start before
+// them.
+func wrap(start, end, s string) string {
+	return start + strings.ReplaceAll(s, end, end+start) + end
 }

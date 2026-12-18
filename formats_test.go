@@ -27,3 +27,58 @@ func Test_Format(t *testing.T) {
 		assert.Equal(t, expected, result)
 	})
 }
+
+// Tests for [wrap] function.
+func Test_wrap(t *testing.T) {
+	t.Run("should wrap plain text", func(t *testing.T) {
+		expected := ansi.Red + testInputStr + ansi.Default
+		result := wrap(ansi.Red, ansi.Default, testInputStr)
+		assert.Equal(t, expected, result)
+	})
+
+	t.Run("should wrap empty text", func(t *testing.T) {
+		expected := ansi.Bold + ansi.ResetIntensity
+		result := wrap(ansi.Bold, ansi.ResetIntensity, "")
+		assert.Equal(t, expected, result)
+	})
+
+	t.Run("should restore bold after nested dim resets intensity", func(t *testing.T) {
+		expected := ansi.Bold + "before " + ansi.Dim + "inner" +
+			ansi.ResetIntensity + ansi.Bold + " after" + ansi.ResetIntensity
+		input := "before " + Dim("inner") + " after"
+		result := wrap(ansi.Bold, ansi.ResetIntensity, input)
+		assert.Equal(t, expected, result)
+	})
+
+	t.Run("should restore dim after nested bold resets intensity", func(t *testing.T) {
+		expected := ansi.Dim + "before " + ansi.Bold + "inner" +
+			ansi.ResetIntensity + ansi.Dim + " after" + ansi.ResetIntensity
+		input := "before " + Bold("inner") + " after"
+		result := wrap(ansi.Dim, ansi.ResetIntensity, input)
+		assert.Equal(t, expected, result)
+	})
+
+	t.Run("should preserve unrelated resets in nested styles", func(t *testing.T) {
+		expected := ansi.Bold + "before " + ansi.Red + "inner" +
+			ansi.Default + " after" + ansi.ResetIntensity
+		input := "before " + Red("inner") + " after"
+		result := wrap(ansi.Bold, ansi.ResetIntensity, input)
+		assert.Equal(t, expected, result)
+	})
+
+	t.Run("should restore outer color after nested color", func(t *testing.T) {
+		expected := ansi.Red + "before " + ansi.Blue + "inner" +
+			ansi.Default + ansi.Red + " after" + ansi.Default
+		input := "before " + Blue("inner") + " after"
+		result := wrap(ansi.Red, ansi.Default, input)
+		assert.Equal(t, expected, result)
+	})
+
+	t.Run("should restore style after every reset including at boundaries", func(t *testing.T) {
+		expected := ansi.Bold + ansi.ResetIntensity + ansi.Bold + "middle" +
+			ansi.ResetIntensity + ansi.Bold + ansi.ResetIntensity + ansi.Bold + ansi.ResetIntensity
+		input := ansi.ResetIntensity + "middle" + ansi.ResetIntensity + ansi.ResetIntensity
+		result := wrap(ansi.Bold, ansi.ResetIntensity, input)
+		assert.Equal(t, expected, result)
+	})
+}
