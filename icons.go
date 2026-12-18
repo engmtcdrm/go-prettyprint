@@ -80,13 +80,6 @@ func VarDoubleQuote(variable string, value string) string {
 	return Info(fmt.Sprintf("\"%s\" is set to \"%s\"", Cyan(variable), Green(value)))
 }
 
-// VarQuote returns a string with the given variable and value, double quoted.
-//
-// Deprecated: Use [VarDoubleQuote] instead.
-func VarQuote(variable string, value string) string {
-	return Info(fmt.Sprintf("\"%s\" is set to \"%s\"", Cyan(variable), Green(value)))
-}
-
 // VarSingleQuote returns a string with the given variable and value, single
 // quoted.
 func VarSingleQuote(variable string, value string) string {

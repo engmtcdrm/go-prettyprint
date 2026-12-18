@@ -104,17 +104,6 @@ func Test_VarDoubleQuote(t *testing.T) {
 	assert.Equal(t, expected, result)
 }
 
-// Tests for [VarQuote] function.
-func Test_VarQuote(t *testing.T) {
-	expected := fmt.Sprintf("%s \"%s\" is set to \"%s\"",
-		Cyan(IconInfo),
-		Cyan(testVariable),
-		Green(testValue),
-	)
-	result := VarQuote(testVariable, testValue)
-	assert.Equal(t, expected, result)
-}
-
 // Tests for [VarSingleQuote] function.
 func Test_VarSingleQuote(t *testing.T) {
 	expected := fmt.Sprintf("%s '%s' is set to '%s'",
