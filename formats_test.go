@@ -81,4 +81,11 @@ func Test_wrap(t *testing.T) {
 		result := wrap(ansi.Bold, ansi.ResetIntensity, input)
 		assert.Equal(t, expected, result)
 	})
+
+	t.Run("should restore style when ansi.Reset exists within the text", func(t *testing.T) {
+		expected := ansi.Bold + ansi.Red + "before " + ansi.Reset + ansi.Bold + "after" + ansi.Reset
+		input := ansi.Red + "before " + ansi.Reset + "after"
+		result := wrap(ansi.Bold, ansi.Reset, input)
+		assert.Equal(t, expected, result)
+	})
 }

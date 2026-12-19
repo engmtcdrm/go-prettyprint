@@ -3,6 +3,8 @@ package prettyprint
 import (
 	"slices"
 	"strings"
+
+	"github.com/engmtcdrm/go-ansi"
 )
 
 // Format applies the formatting functions to the message in reverse order,
@@ -25,5 +27,14 @@ func Format(msg string, styles ...func(...any) string) string {
 // occurrences of end within s are properly escaped by inserting start before
 // them.
 func wrap(start, end, s string) string {
-	return start + strings.ReplaceAll(s, end, end+start) + end
+	// Replace both the start and [ansi.Reset] sequences within the string to
+	// ensure proper wrapping
+	replacer := strings.NewReplacer(
+		end, end+start,
+		ansi.Reset, ansi.Reset+start,
+	)
+
+	replaced := replacer.Replace(s)
+
+	return start + replaced + end
 }
