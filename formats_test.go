@@ -76,7 +76,7 @@ func Test_wrap(t *testing.T) {
 
 	t.Run("should restore style after every reset including at boundaries", func(t *testing.T) {
 		expected := ansi.Bold + ansi.ResetIntensity + ansi.Bold + "middle" +
-			ansi.ResetIntensity + ansi.Bold + ansi.ResetIntensity + ansi.Bold + ansi.ResetIntensity
+			ansi.ResetIntensity + ansi.Bold + ansi.ResetIntensity
 		input := ansi.ResetIntensity + "middle" + ansi.ResetIntensity + ansi.ResetIntensity
 		result := wrap(ansi.Bold, ansi.ResetIntensity, input)
 		assert.Equal(t, expected, result)
@@ -86,6 +86,20 @@ func Test_wrap(t *testing.T) {
 		expected := ansi.Bold + ansi.Red + "before " + ansi.Reset + ansi.Bold + "after" + ansi.Reset
 		input := ansi.Red + "before " + ansi.Reset + "after"
 		result := wrap(ansi.Bold, ansi.Reset, input)
+		assert.Equal(t, expected, result)
+	})
+
+	t.Run("should handle text ending with the end sequence", func(t *testing.T) {
+		expected := ansi.Bold + "text" + ansi.ResetIntensity
+		input := "text" + ansi.ResetIntensity
+		result := wrap(ansi.Bold, ansi.ResetIntensity, input)
+		assert.Equal(t, expected, result)
+	})
+
+	t.Run("should handle text starting with the start sequence", func(t *testing.T) {
+		expected := ansi.Bold + "text" + ansi.ResetIntensity
+		input := ansi.Bold + "text" + ansi.ResetIntensity
+		result := wrap(ansi.Bold, ansi.ResetIntensity, input)
 		assert.Equal(t, expected, result)
 	})
 }

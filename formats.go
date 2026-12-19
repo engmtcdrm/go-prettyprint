@@ -27,14 +27,19 @@ func Format(msg string, styles ...func(...any) string) string {
 // occurrences of end within s are properly escaped by inserting start before
 // them.
 func wrap(start, end, s string) string {
-	// Replace both the start and [ansi.Reset] sequences within the string to
-	// ensure proper wrapping
+	// Trim the leading/trailing start and end sequences from the string to
+	// avoid double wrapping
+	replaced := strings.TrimPrefix(s, start)
+	replaced = strings.TrimSuffix(replaced, end)
+
+	// Add start after both the end and [ansi.Reset] sequences within the string
+	// to ensure proper wrapping
 	replacer := strings.NewReplacer(
 		end, end+start,
 		ansi.Reset, ansi.Reset+start,
 	)
 
-	replaced := replacer.Replace(s)
+	replaced = replacer.Replace(replaced)
 
 	return start + replaced + end
 }
