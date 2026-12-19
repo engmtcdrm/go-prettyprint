@@ -102,4 +102,11 @@ func Test_wrap(t *testing.T) {
 		result := wrap(ansi.Bold, ansi.ResetIntensity, input)
 		assert.Equal(t, expected, result)
 	})
+
+	t.Run("should restore style after ansi.Reset when end is a different sequence", func(t *testing.T) {
+		expected := ansi.Red + "before " + ansi.Reset + ansi.Red + "after" + ansi.Default
+		input := "before " + ansi.Reset + "after"
+		result := wrap(ansi.Red, ansi.Default, input)
+		assert.Equal(t, expected, result)
+	})
 }
