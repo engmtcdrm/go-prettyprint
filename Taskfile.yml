@@ -22,6 +22,11 @@ tasks:
     desc: Run linters
     cmds:
       - golangci-lint run --timeout 5m
+  lint-test:
+    desc: Run linters and tests
+    cmds:
+      - golangci-lint run --timeout 5m
+      - go test .
   run:
     desc: Run the examples.go file using go run
     cmds:

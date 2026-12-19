@@ -3,11 +3,11 @@ package prettyprint
 import "fmt"
 
 var (
-	// IconComplete is the icon for a completed message.
-	IconComplete = "[✓]"
-
 	// IconAlert is the icon for an alerted message.
 	IconAlert = "[!]"
+
+	// IconComplete is the icon for a completed message.
+	IconComplete = "[✓]"
 
 	// IconFailed is the icon for a failed message.
 	IconFailed = "[✗]"
@@ -15,17 +15,6 @@ var (
 	// IconInfo is the icon for an informational message.
 	IconInfo = "[i]"
 )
-
-// Complete returns a string with a green checkmark icon and the given message.
-func Complete(msg string) string {
-	return Green(IconComplete) + " " + msg
-}
-
-// Completef returns a string with a green checkmark icon and the given
-// formatted message.
-func Completef(msg string, a ...any) string {
-	return Green(IconComplete) + " " + fmt.Sprintf(msg, a...)
-}
 
 // Alert returns a string with a yellow exclamation icon and the given message.
 func Alert(msg string) string {
@@ -38,15 +27,15 @@ func Alertf(msg string, a ...any) string {
 	return Yellow(IconAlert) + " " + fmt.Sprintf(msg, a...)
 }
 
-// RedAlert returns a string with a red exclamation icon and the given message.
-func RedAlert(msg string) string {
-	return Red(IconAlert) + " " + msg
+// Complete returns a string with a green checkmark icon and the given message.
+func Complete(msg string) string {
+	return Green(IconComplete) + " " + msg
 }
 
-// RedAlertf returns a string with a red exclamation icon and the given
+// Completef returns a string with a green checkmark icon and the given
 // formatted message.
-func RedAlertf(msg string, a ...any) string {
-	return Red(IconAlert) + " " + fmt.Sprintf(msg, a...)
+func Completef(msg string, a ...any) string {
+	return Green(IconComplete) + " " + fmt.Sprintf(msg, a...)
 }
 
 // Fail returns a string with a red X icon and the given message.
@@ -69,19 +58,30 @@ func Infof(msg string, a ...any) string {
 	return Cyan(IconInfo) + " " + fmt.Sprintf(msg, a...)
 }
 
+// RedAlert returns a string with a red exclamation icon and the given message.
+func RedAlert(msg string) string {
+	return Red(IconAlert) + " " + msg
+}
+
+// RedAlertf returns a string with a red exclamation icon and the given
+// formatted message.
+func RedAlertf(msg string, a ...any) string {
+	return Red(IconAlert) + " " + fmt.Sprintf(msg, a...)
+}
+
 // Var returns a string with the given variable and value.
 func Var(variable string, value string) string {
 	return Info(Cyan(variable) + " is set to " + Green(value))
+}
+
+// VarDoubleQuote returns a string with the given variable and value,
+// double quoted.
+func VarDoubleQuote(variable string, value string) string {
+	return Info(fmt.Sprintf("\"%s\" is set to \"%s\"", Cyan(variable), Green(value)))
 }
 
 // VarSingleQuote returns a string with the given variable and value, single
 // quoted.
 func VarSingleQuote(variable string, value string) string {
 	return Info(fmt.Sprintf("'%s' is set to '%s'", Cyan(variable), Green(value)))
-}
-
-// VarDoubleQuote returns a string with the given variable and value, double
-// quoted.
-func VarDoubleQuote(variable string, value string) string {
-	return Info(fmt.Sprintf("\"%s\" is set to \"%s\"", Cyan(variable), Green(value)))
 }
