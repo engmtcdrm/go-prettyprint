@@ -10,6 +10,7 @@ Key Features:
 - **24-bit True Color Support**: Full RGB color support with `Fg24Bit`/`Bg24Bit` functions allowing any RGB combination (0-255 for each component).
 - **Text Formatting**: Style text with `Bold`, `Dim`, `Italic`, `Underline`, `DoubleUnderline`, `Strike`, and `Reverse` formatting, each with formatted versions.
 - **Advanced Formatting**: `Format` function to apply multiple formatting functions in sequence.
+- **Nesting Support**: Styles can be nested (for example `Bold(Dim("a") + "b")` or `Red("a" + Green("b") + "c")`) and the outer style resumes after an inner style ends. See [Nesting Styles](#nesting-styles).
 - **Predefined Message Icons**: Pre-styled icons for common message types (`Complete` ✓, `Alert` !, `Fail` ✗, `Info` i) with automatic color coding.
 - **Variable Display Helpers**: Functions like `Var`, `VarSingleQuote`, and `VarDoubleQuote` for displaying variable names and values with consistent formatting.
 - **Input Validation**: All color functions validate input ranges and gracefully fall back to plain text for invalid values.
@@ -37,6 +38,21 @@ Using the alias `pp` makes using the package less verbose.
 ```go
 import pp "github.com/engmtcdrm/go-prettyprint/v2"
 ```
+
+## Nesting Styles
+
+Styles can be nested, either by passing the result of one style function to another or by using `Format`. Each style ends with the narrowest reset sequence that applies to it (for example, foreground colors end with the default foreground color and bold or dim end with the normal intensity) instead of resetting everything. When an inner style closes a style that shares its reset sequence, such as `Dim` inside `Bold` or `DoubleUnderline` inside `Underline`, the outer style is re-applied so the text that follows keeps it:
+
+```go
+pp.Bold(pp.Dim("a") + "b")        // "b" is still bold
+pp.Red("a" + pp.Green("b") + "c") // "c" is still red
+```
+
+Things to be aware of:
+
+- A full reset sequence (`ESC[0m`) within the text is followed by the outer style being re-applied. Styles applied outside of this package are cleared by such a reset.
+- A leading start sequence or trailing end sequence of the style being applied that is already present in the text is not repeated, so `pp.Red(pp.Red("a"))` produces the same output as `pp.Red("a")`.
+- Output differs from previous major versions, which ended every style with a full reset (`ESC[0m`).
 
 ## Index
 
@@ -468,13 +484,15 @@ Fg8Bitf formats according to a format specifier and returns the resulting string
 color must be between 0 and 255 otherwise no color will be applied.
 
 <a name="Format"></a>
-## func [Format](<https://github.com/engmtcdrm/go-prettyprint/blob/main/formats.go#L11>)
+## func [Format](<https://github.com/engmtcdrm/go-prettyprint/blob/main/formats.go#L18>)
 
 ```go
 func Format(msg string, styles ...func(...any) string) string
 ```
 
 Format applies the formatting functions to the message in reverse order, so the first function is the outermost wrapper. If no formatting functions are provided, the original message is returned.
+
+Styles are nested through the individual style functions, so an outer style resumes after an inner style that shares its reset sequence closes \(for example, [Dim](<#Dim>) inside [Bold](<#Bold>)\). See the package documentation for details on nesting.
 
 <a name="Green"></a>
 ## func [Green](<https://github.com/engmtcdrm/go-prettyprint/blob/main/fg.go#L51>)

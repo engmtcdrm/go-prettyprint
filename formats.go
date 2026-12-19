@@ -10,6 +10,11 @@ import (
 // Format applies the formatting functions to the message in reverse order,
 // so the first function is the outermost wrapper. If no formatting functions
 // are provided, the original message is returned.
+//
+// Styles are nested through the individual style functions, so an outer style
+// resumes after an inner style that shares its reset sequence closes (for
+// example, [Dim] inside [Bold]). See the package documentation for details on
+// nesting.
 func Format(msg string, styles ...func(...any) string) string {
 	if len(styles) == 0 {
 		return msg
@@ -23,9 +28,10 @@ func Format(msg string, styles ...func(...any) string) string {
 	return result
 }
 
-// wrap surrounds the string s with start and end, and ensures that any
-// occurrences of end or [ansi.Reset] within s are properly escaped by inserting
-// start before them.
+// wrap surrounds s with start and end. A leading start and a trailing end
+// already in s are dropped to avoid doubling. Within s, start is re-applied
+// after every end and every [ansi.Reset], so an outer style resumes after a
+// nested style closes.
 func wrap(start, end, s string) string {
 	// Trim the leading/trailing start and end sequences from the string to
 	// avoid double wrapping
