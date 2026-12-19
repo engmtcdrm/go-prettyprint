@@ -10,7 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - build: upgraded Go to 1.27.5 and Go packages ([#4](https://github.com/engmtcdrm/go-prettyprint/pull/4))
-- **Breaking:** refactor: ANSI reset sequence handling ([#9](https://github.com/engmtcdrm/go-prettyprint/pull/9))
+- **Breaking:** the module path is now `github.com/engmtcdrm/go-prettyprint/v2`; update imports accordingly ([#7](https://github.com/engmtcdrm/go-prettyprint/pull/7))
+- **Breaking:** refactor: styles now end with targeted ANSI reset sequences (for example `ESC[39m`, `ESC[49m`, `ESC[22m`) instead of a full reset (`ESC[0m`), so output bytes differ from v1. Anything matching `\x1b[0m`, such as golden tests or log parsers, must be updated ([#9](https://github.com/engmtcdrm/go-prettyprint/pull/9))
+- Nested styles now keep the outer style after an inner style ends, for example `Bold(Dim("a") + "b")` and `Red("a" + Green("b") + "c")` ([#9](https://github.com/engmtcdrm/go-prettyprint/pull/9))
 
 ### Removed
 
