@@ -31,55 +31,55 @@ func Test_Format(t *testing.T) {
 // Tests for nesting styles through exported functions.
 func Test_Nesting(t *testing.T) {
 	t.Run("should restore Bold after nested Dim", func(t *testing.T) {
-		expected := ansi.Bold + ansi.Dim + "a" + ansi.ResetIntensity + ansi.Bold + "b" + ansi.ResetIntensity
-		assert.Equal(t, expected, Bold(Dim("a")+"b"))
+		expected := ansi.Bold + ansi.Dim + testInputStr + ansi.ResetIntensity + ansi.Bold + testInputStr + ansi.ResetIntensity
+		assert.Equal(t, expected, Bold(Dim(testInputStr)+testInputStr))
 	})
 
 	t.Run("should restore Dim after nested Bold", func(t *testing.T) {
-		expected := ansi.Dim + ansi.Bold + "a" + ansi.ResetIntensity + ansi.Dim + "b" + ansi.ResetIntensity
-		assert.Equal(t, expected, Dim(Bold("a")+"b"))
+		expected := ansi.Dim + ansi.Bold + testInputStr + ansi.ResetIntensity + ansi.Dim + testInputStr + ansi.ResetIntensity
+		assert.Equal(t, expected, Dim(Bold(testInputStr)+testInputStr))
 	})
 
 	t.Run("should restore Underline after nested DoubleUnderline", func(t *testing.T) {
-		expected := ansi.Underline + ansi.DoubleUnderline + "a" + ansi.ResetUnderline + ansi.Underline + "b" + ansi.ResetUnderline
-		assert.Equal(t, expected, Underline(DoubleUnderline("a")+"b"))
+		expected := ansi.Underline + ansi.DoubleUnderline + testInputStr + ansi.ResetUnderline + ansi.Underline + testInputStr + ansi.ResetUnderline
+		assert.Equal(t, expected, Underline(DoubleUnderline(testInputStr)+testInputStr))
 	})
 
 	t.Run("should restore Red after nested Green", func(t *testing.T) {
-		expected := ansi.Red + "a" + ansi.Green + "b" + ansi.Default + ansi.Red + "c" + ansi.Default
-		assert.Equal(t, expected, Red("a"+Green("b")+"c"))
+		expected := ansi.Red + testInputStr + ansi.Green + testInputStr + ansi.Default + ansi.Red + testInputStr + ansi.Default
+		assert.Equal(t, expected, Red(testInputStr+Green(testInputStr)+testInputStr))
 	})
 
 	t.Run("should restore RedBg after nested GreenBg", func(t *testing.T) {
-		expected := ansi.RedBg + "a" + ansi.GreenBg + "b" + ansi.DefaultBg + ansi.RedBg + "c" + ansi.DefaultBg
-		assert.Equal(t, expected, RedBg("a"+GreenBg("b")+"c"))
+		expected := ansi.RedBg + testInputStr + ansi.GreenBg + testInputStr + ansi.DefaultBg + ansi.RedBg + testInputStr + ansi.DefaultBg
+		assert.Equal(t, expected, RedBg(testInputStr+GreenBg(testInputStr)+testInputStr))
 	})
 
 	t.Run("should not restore style when nested style ends the text", func(t *testing.T) {
-		expected := ansi.Bold + ansi.Dim + "a" + ansi.ResetIntensity
-		assert.Equal(t, expected, Bold(Dim("a")))
+		expected := ansi.Bold + ansi.Dim + testInputStr + ansi.ResetIntensity
+		assert.Equal(t, expected, Bold(Dim(testInputStr)))
 	})
 
 	t.Run("should keep unrelated styles independent", func(t *testing.T) {
-		expected := ansi.Bold + ansi.Red + "a" + ansi.Default + "b" + ansi.ResetIntensity
-		assert.Equal(t, expected, Bold(Red("a")+"b"))
+		expected := ansi.Bold + ansi.Red + testInputStr + ansi.Default + testInputStr + ansi.ResetIntensity
+		assert.Equal(t, expected, Bold(Red(testInputStr)+testInputStr))
 	})
 
 	t.Run("should restore style after a full reset within the text", func(t *testing.T) {
-		expected := ansi.Red + "x" + ansi.Reset + ansi.Red + "y" + ansi.Default
-		assert.Equal(t, expected, Red("x"+ansi.Reset+"y"))
+		expected := ansi.Red + testInputStr + ansi.Reset + ansi.Red + testInputStr + ansi.Default
+		assert.Equal(t, expected, Red(testInputStr+ansi.Reset+testInputStr))
 	})
 
 	t.Run("should nest styles applied with Format", func(t *testing.T) {
-		expectedIntensity := ansi.Bold + ansi.Dim + "x" + ansi.ResetIntensity
-		assert.Equal(t, expectedIntensity, Format("x", Bold, Dim))
+		expectedIntensity := ansi.Bold + ansi.Dim + testInputStr + ansi.ResetIntensity
+		assert.Equal(t, expectedIntensity, Format(testInputStr, Bold, Dim))
 
-		expectedUnderline := ansi.Underline + ansi.DoubleUnderline + "x" + ansi.ResetUnderline
-		assert.Equal(t, expectedUnderline, Format("x", Underline, DoubleUnderline))
+		expectedUnderline := ansi.Underline + ansi.DoubleUnderline + testInputStr + ansi.ResetUnderline
+		assert.Equal(t, expectedUnderline, Format(testInputStr, Underline, DoubleUnderline))
 	})
 
 	t.Run("should not emit a full reset for nested styles", func(t *testing.T) {
-		result := Bold(Dim("a") + Red("b") + Underline("c") + RedBg("d"))
+		result := Bold(Dim(testInputStr) + Red(testInputStr) + Underline(testInputStr) + RedBg(testInputStr))
 		assert.NotContains(t, result, ansi.Reset)
 	})
 }
