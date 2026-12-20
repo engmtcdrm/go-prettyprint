@@ -6,8 +6,8 @@ Key Features:
 
 - **Standard Color Formatting**: 8 basic foreground colors (`Black`, `Red`, `Green`, `Yellow`, `Blue`, `Magenta`, `Cyan`, `White`) and background colors (`BlackBg`, `RedBg`, etc.) with both variadic (`Red`) and formatted (`Redf`) versions.
 - **Intense/Bright Color Support**: High-intensity variants of all 8 colors for both foreground (`IntenseRed`, `IntenseGreen`, etc.) and background (`IntenseRedBg`, `IntenseGreenBg`, etc.) with formatted versions.
-- **8-bit Color Support**: Access to the full 256-color palette with `Fg8Bit`/`Bg8Bit` functions for precise color control (0-255 range).
-- **24-bit True Color Support**: Full RGB color support with `Fg24Bit`/`Bg24Bit` functions allowing any RGB combination (0-255 for each component).
+- **8-bit Color Support**: Access to the full 256-color palette with `Fg8Bit`/`Bg8Bit` functions for precise color control (0-255 range), each with formatted versions.
+- **24-bit True Color Support**: Full RGB color support with `Fg24Bit`/`Bg24Bit`/`FgHex`/`BgHex` functions allowing any RGB combination (0-255 for each component) or hexadecimal color codes (`#RRGGBB` or `#RGB`), each with formatted versions.
 - **Text Formatting**: Style text with `Bold`, `Dim`, `Italic`, `Underline`, `DoubleUnderline`, `Strike`, and `Reverse` formatting, each with formatted versions.
 - **Advanced Formatting**: `Format` function to apply multiple formatting functions in sequence.
 - **Nesting Support**: Styles can be nested (for example `Bold(Dim("a") + "b")` or `Red("a" + Green("b") + "c")`) and the outer style resumes after an inner style ends. See [Nesting Styles](#nesting-styles).
@@ -63,6 +63,8 @@ Things to be aware of:
 - [func Bg24Bitf\(r int, g int, b int, format string, a ...any\) string](<#Bg24Bitf>)
 - [func Bg8Bit\(color int, a ...any\) string](<#Bg8Bit>)
 - [func Bg8Bitf\(color int, format string, a ...any\) string](<#Bg8Bitf>)
+- [func BgHex\(hex string, a ...any\) string](<#BgHex>)
+- [func BgHexf\(hex string, format string, a ...any\) string](<#BgHexf>)
 - [func Black\(a ...any\) string](<#Black>)
 - [func BlackBg\(a ...any\) string](<#BlackBg>)
 - [func BlackBgf\(format string, a ...any\) string](<#BlackBgf>)
@@ -89,6 +91,8 @@ Things to be aware of:
 - [func Fg24Bitf\(r int, g int, b int, format string, a ...any\) string](<#Fg24Bitf>)
 - [func Fg8Bit\(color int, a ...any\) string](<#Fg8Bit>)
 - [func Fg8Bitf\(color int, format string, a ...any\) string](<#Fg8Bitf>)
+- [func FgHex\(hex string, a ...any\) string](<#FgHex>)
+- [func FgHexf\(hex string, format string, a ...any\) string](<#FgHexf>)
 - [func Format\(msg string, styles ...func\(...any\) string\) string](<#Format>)
 - [func Green\(a ...any\) string](<#Green>)
 - [func GreenBg\(a ...any\) string](<#GreenBg>)
@@ -240,6 +244,24 @@ func Bg8Bitf(color int, format string, a ...any) string
 Bg8Bitf formats according to a format specifier and returns the resulting string with an 8\-bit background color.
 
 color must be between 0 and 255 otherwise no color will be applied.
+
+<a name="BgHex"></a>
+## func [BgHex](<https://github.com/engmtcdrm/go-prettyprint/blob/main/bg_extended.go#L72>)
+
+```go
+func BgHex(hex string, a ...any) string
+```
+
+BgHex formats using the default formats for its operands and returns the resulting string with a background color specified by a hex code. Spaces are added between operands when neither is a string. If the hex code is invalid, no color will be applied. Only 3\-digit and 6\-digit hexadecimal colors are supported. The leading '\#' character is optional.
+
+<a name="BgHexf"></a>
+## func [BgHexf](<https://github.com/engmtcdrm/go-prettyprint/blob/main/bg_extended.go#L82>)
+
+```go
+func BgHexf(hex string, format string, a ...any) string
+```
+
+BgHexf formats according to a format specifier and returns the resulting string with a background color specified by a hex code. If the hex code is invalid, no color will be applied. Only 3\-digit and 6\-digit hexadecimal colors are supported. The leading '\#' character is optional.
 
 <a name="Black"></a>
 ## func [Black](<https://github.com/engmtcdrm/go-prettyprint/blob/main/fg.go#L12>)
@@ -482,6 +504,24 @@ func Fg8Bitf(color int, format string, a ...any) string
 Fg8Bitf formats according to a format specifier and returns the resulting string with an 8\-bit foreground color.
 
 color must be between 0 and 255 otherwise no color will be applied.
+
+<a name="FgHex"></a>
+## func [FgHex](<https://github.com/engmtcdrm/go-prettyprint/blob/main/fg_extended.go#L72>)
+
+```go
+func FgHex(hex string, a ...any) string
+```
+
+FgHex formats using the default formats for its operands and returns the resulting string with a foreground color specified by a hex code. Spaces are added between operands when neither is a string. If the hex code is invalid, no color will be applied. Only 3\-digit and 6\-digit hexadecimal colors are supported. The leading '\#' character is optional.
+
+<a name="FgHexf"></a>
+## func [FgHexf](<https://github.com/engmtcdrm/go-prettyprint/blob/main/fg_extended.go#L82>)
+
+```go
+func FgHexf(hex string, format string, a ...any) string
+```
+
+FgHexf formats according to a format specifier and returns the resulting string with a foreground color specified by a hex code. If the hex code is invalid, no color will be applied. Only 3\-digit and 6\-digit hexadecimal colors are supported. The leading '\#' character is optional.
 
 <a name="Format"></a>
 ## func [Format](<https://github.com/engmtcdrm/go-prettyprint/blob/main/formats.go#L18>)
