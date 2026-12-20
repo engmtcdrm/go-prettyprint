@@ -5,10 +5,11 @@ import (
 	"strings"
 )
 
-// hexToInt converts a hexadecimal string to an integer. Returns -1 if the input
-// is not a valid hexadecimal number.
+// hexToInt converts an unsigned hexadecimal number from 0 to 255 to an integer.
+// Returns -1 if the input is not a valid a valid unsigned hexadecimal number
+// from 0 to 255.
 func hexToInt(hex string) int {
-	val, err := strconv.ParseInt(hex, 16, 0)
+	val, err := strconv.ParseUint(hex, 16, 8)
 	if err != nil {
 		return -1
 	}

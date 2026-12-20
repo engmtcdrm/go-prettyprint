@@ -20,6 +20,9 @@ func Test_hexToInt(t *testing.T) {
 		{"should return 255 when ff", "ff", 255},
 		{"should return -1 when empty string", "", -1},
 		{"should return -1 when invalid hex", "xz", -1},
+		{"should return -1 when invalid hex of +1", "+1", -1},
+		{"should return -1 when invalid hex of -0", "-0", -1},
+		{"should return -1 when invalid hex of +f", "+f", -1},
 	}
 
 	for _, test := range tests {
@@ -49,6 +52,9 @@ func Test_hexToRGB(t *testing.T) {
 		{"should return 0,0,255 when #0000ff", "#0000ff", [3]int{0, 0, 255}},
 		{"should return 17,34,51 when #123", "#123", [3]int{17, 34, 51}},
 		{"should return -1,-1,-1 when invalid hex", "xz", [3]int{-1, -1, -1}},
+		{"should return -1,-1,-1 when invalid hex of #+1+1+1", "#+1+1+1", [3]int{-1, -1, -1}},
+		{"should return -1,-1,-1 when invalid hex of #-0-0-0", "#-0-0-0", [3]int{-1, -1, -1}},
+		{"should return -1,-1,-1 when invalid hex of #+f+1-0", "#+f+1-0", [3]int{-1, -1, -1}},
 	}
 
 	for _, test := range tests {

@@ -280,6 +280,9 @@ func testHex(t *testing.T, isForeground bool, funcToTest func(hex string, a ...a
 		{"#0000ff", colorPrefix + "0;0;255m" + testInputStr + resetANSI},
 		{"#123", colorPrefix + "17;34;51m" + testInputStr + resetANSI},
 		{"xz", testInputStr},
+		{"#+1+1+1", testInputStr},
+		{"#-0-0-0", testInputStr},
+		{"#+f+1-0", testInputStr},
 	}
 
 	for _, tt := range tests {
@@ -311,6 +314,9 @@ func testHexf(t *testing.T, isForeground bool, funcToTest func(hex string, forma
 		{"#0000ff", colorPrefix + "0;0;255m" + expectedStrAll + resetANSI},
 		{"#123", colorPrefix + "17;34;51m" + expectedStrAll + resetANSI},
 		{"xz", expectedStrAll},
+		{"#+1+1+1", expectedStrAll},
+		{"#-0-0-0", expectedStrAll},
+		{"#+f+1-0", expectedStrAll},
 	}
 
 	for _, tt := range tests {
