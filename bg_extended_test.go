@@ -23,3 +23,13 @@ func Test_Bg8Bit(t *testing.T) {
 func Test_Bg8Bitf(t *testing.T) {
 	test8Bitf(t, false, Bg8Bitf)
 }
+
+// Tests for [BgHex] function.
+func Test_BgHex(t *testing.T) {
+	testHex(t, false, BgHex)
+}
+
+// Tests for [BgHexf] function.
+func Test_BgHexf(t *testing.T) {
+	testHexf(t, false, BgHexf)
+}

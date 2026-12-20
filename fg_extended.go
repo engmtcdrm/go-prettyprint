@@ -63,3 +63,24 @@ func Fg8Bitf(color int, format string, a ...any) string {
 
 	return wrap(fgColor, ansi.Default, fmt.Sprintf(format, a...))
 }
+
+// FgHex formats using the default formats for its operands and returns the
+// resulting string with a foreground color specified by a hex code. Spaces are
+// added between operands when neither is a string. If the hex code is invalid,
+// no color will be applied. Only 3-digit and 6-digit hexadecimal colors are
+// supported. The leading '#' character is optional.
+func FgHex(hex string, a ...any) string {
+	r, g, b := hexToRGB(hex)
+
+	return Fg24Bit(r, g, b, a...)
+}
+
+// FgHexf formats according to a format specifier and returns the resulting
+// string with a foreground color specified by a hex code. If the hex code is
+// invalid, no color will be applied. Only 3-digit and 6-digit hexadecimal
+// colors are supported. The leading '#' character is optional.
+func FgHexf(hex string, format string, a ...any) string {
+	r, g, b := hexToRGB(hex)
+
+	return Fg24Bitf(r, g, b, format, a...)
+}
