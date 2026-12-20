@@ -23,6 +23,10 @@ func Test_hexToInt(t *testing.T) {
 		{"should return -1 when invalid hex of +1", "+1", -1},
 		{"should return -1 when invalid hex of -0", "-0", -1},
 		{"should return -1 when invalid hex of +f", "+f", -1},
+		{"should return -1 when hash only", "#", -1},
+		{"should return -1 when first character is not hex", "g0", -1},
+		{"should return -1 when second character is not hex", "0g", -1},
+		{"should return -1 when value is greater than 255", "100", -1},
 	}
 
 	for _, test := range tests {
@@ -55,6 +59,18 @@ func Test_hexToRGB(t *testing.T) {
 		{"should return -1,-1,-1 when invalid hex of #+1+1+1", "#+1+1+1", [3]int{-1, -1, -1}},
 		{"should return -1,-1,-1 when invalid hex of #-0-0-0", "#-0-0-0", [3]int{-1, -1, -1}},
 		{"should return -1,-1,-1 when invalid hex of #+f+1-0", "#+f+1-0", [3]int{-1, -1, -1}},
+		{"should return -1,-1,-1 when empty string", "", [3]int{-1, -1, -1}},
+		{"should return -1,-1,-1 when hash only", "#", [3]int{-1, -1, -1}},
+		{"should return -1,-1,-1 when too short #12", "#12", [3]int{-1, -1, -1}},
+		{"should return -1,-1,-1 when length is 4 #1234", "#1234", [3]int{-1, -1, -1}},
+		{"should return -1,-1,-1 when length is 5 #12345", "#12345", [3]int{-1, -1, -1}},
+		{"should return -1,-1,-1 when too long #1234567", "#1234567", [3]int{-1, -1, -1}},
+		{"should return -1,-1,-1 when non-hex 3-digit #ggg", "#ggg", [3]int{-1, -1, -1}},
+		{"should return -1,-1,-1 when non-hex 6-digit #gggggg", "#gggggg", [3]int{-1, -1, -1}},
+		{"should return -1 for only the invalid component when #12345g", "#12345g", [3]int{18, 52, -1}},
+		{"should return -1 for only the invalid component when #ff+1ff", "#ff+1ff", [3]int{255, -1, 255}},
+		{"should return -1,-1,-1 when multiple leading hashes ##fff", "##fff", [3]int{-1, -1, -1}},
+		{"should return -1,-1,-1 when non-ASCII characters #ééé", "#ééé", [3]int{-1, -1, -1}},
 	}
 
 	for _, test := range tests {
