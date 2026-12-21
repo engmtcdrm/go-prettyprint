@@ -7,7 +7,7 @@ import (
 )
 
 // Fg24Bit formats using the default formats for its operands and returns the
-// resulting string with an 24-bit foreground color. Spaces are added between
+// resulting string with a 24-bit foreground color. Spaces are added between
 // operands when neither is a string.
 //
 // r, g, and b must be between 0 and 255 otherwise no color will be applied.
@@ -22,7 +22,7 @@ func Fg24Bit(r int, g int, b int, a ...any) string {
 }
 
 // Fg24Bitf formats according to a format specifier and returns the resulting
-// string with an 24-bit foreground color.
+// string with a 24-bit foreground color.
 //
 // r, g, and b must be between 0 and 255 otherwise no color will be applied.
 func Fg24Bitf(r int, g int, b int, format string, a ...any) string {
