@@ -63,3 +63,24 @@ func Bg8Bitf(color int, format string, a ...any) string {
 
 	return wrap(bgColor, ansi.DefaultBg, fmt.Sprintf(format, a...))
 }
+
+// BgHex formats using the default formats for its operands and returns the
+// resulting string with a background color specified by a hex code. Spaces are
+// added between operands when neither is a string. If the hex code is invalid,
+// no color will be applied. Only 3-digit and 6-digit hexadecimal colors are
+// supported. The leading '#' character is optional.
+func BgHex(hex string, a ...any) string {
+	r, g, b := hexToRGB(hex)
+
+	return Bg24Bit(r, g, b, a...)
+}
+
+// BgHexf formats according to a format specifier and returns the resulting
+// string with a background color specified by a hex code. If the hex code is
+// invalid, no color will be applied. Only 3-digit and 6-digit hexadecimal
+// colors are supported. The leading '#' character is optional.
+func BgHexf(hex string, format string, a ...any) string {
+	r, g, b := hexToRGB(hex)
+
+	return Bg24Bitf(r, g, b, format, a...)
+}

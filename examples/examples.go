@@ -114,14 +114,20 @@ func main() {
 	fmt.Println("Fg8Bitf:", pp.Fg8Bitf(46, "Bright green text using 8-bit color %d", 46))
 	fmt.Println("Bg8Bit :", pp.Bg8Bit(21, "Text with 8-bit blue background (color 21)"))
 	fmt.Println("Bg8Bitf:", pp.Bg8Bitf(226, "Text with 8-bit yellow background (color %d)", 226))
+	fmt.Println("BgHex  :", pp.BgHex("#0000ff", "Text with blue background using hex color #0000ff"))
+	fmt.Println("BgHexf :", pp.BgHexf("#ffff00", "Text with yellow background using hex color %s", "#ffff00"))
 	fmt.Println()
 
 	// 24-bit Colors (RGB)
 	fmt.Println("--- 24-bit Colors (RGB) ---")
 	fmt.Println("Fg24Bit :", pp.Fg24Bit(255, 100, 50, "Orange text using RGB(255, 100, 50)"))
 	fmt.Println("Fg24Bitf:", pp.Fg24Bitf(150, 75, 200, "Purple text using RGB(%d, %d, %d)", 150, 75, 200))
+	fmt.Println("FgHex  :", pp.FgHex("#ff6432", "Orange text using hex color #ff6432"))
+	fmt.Println("FgHexf :", pp.FgHexf("#964bc8", "Purple text using hex color %s", "#964bc8"))
 	fmt.Println("Bg24Bit :", pp.Bg24Bit(50, 150, 255, "Text with light blue background RGB(50, 150, 255)"))
 	fmt.Println("Bg24Bitf:", pp.Bg24Bitf(255, 200, 100, "Text with peach background RGB(%d, %d, %d)", 255, 200, 100))
+	fmt.Println("BgHex  :", pp.BgHex("#3296ff", "Text with light blue background using hex color #3296ff"))
+	fmt.Println("BgHexf :", pp.BgHexf("#ffc864", "Text with peach background using hex color %s", "#ffc864"))
 	fmt.Println()
 
 	// Icon/Message Functions
