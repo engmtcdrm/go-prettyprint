@@ -67,8 +67,8 @@ func Test_hexToRGB(t *testing.T) {
 		{"should return -1,-1,-1 when too long #1234567", "#1234567", [3]int{-1, -1, -1}},
 		{"should return -1,-1,-1 when non-hex 3-digit #ggg", "#ggg", [3]int{-1, -1, -1}},
 		{"should return -1,-1,-1 when non-hex 6-digit #gggggg", "#gggggg", [3]int{-1, -1, -1}},
-		{"should return -1 for only the invalid component when #12345g", "#12345g", [3]int{18, 52, -1}},
-		{"should return -1 for only the invalid component when #ff+1ff", "#ff+1ff", [3]int{255, -1, 255}},
+		{"should return -1,-1,-1 when partial invalid hex of #12345g", "#12345g", [3]int{-1, -1, -1}},
+		{"should return -1,-1,-1 when partial invalid hex of #ff+1ff", "#ff+1ff", [3]int{-1, -1, -1}},
 		{"should return -1,-1,-1 when multiple leading hashes ##fff", "##fff", [3]int{-1, -1, -1}},
 		{"should return -1,-1,-1 when non-ASCII characters #ééé", "#ééé", [3]int{-1, -1, -1}},
 	}

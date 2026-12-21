@@ -39,5 +39,11 @@ func hexToRGB(hex string) (r, g, b int) {
 		hex = expanded.String()
 	}
 
-	return hexToInt(hex[0:2]), hexToInt(hex[2:4]), hexToInt(hex[4:6])
+	r, g, b = hexToInt(hex[0:2]), hexToInt(hex[2:4]), hexToInt(hex[4:6])
+
+	if r == -1 || g == -1 || b == -1 {
+		return -1, -1, -1
+	}
+
+	return r, g, b
 }
