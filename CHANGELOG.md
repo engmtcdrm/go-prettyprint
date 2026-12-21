@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- feat: added functions for using hex codes to color foreground and background ([#10](https://github.com/engmtcdrm/go-prettyprint/pull/10))
+
 ### Changed
 
 - build: upgraded Go to 1.27.5 and Go packages ([#4](https://github.com/engmtcdrm/go-prettyprint/pull/4))
