@@ -22,7 +22,6 @@ func Test_Format(t *testing.T) {
 
 	t.Run("should apply multiple formatting functions correctly", func(t *testing.T) {
 		result := Format(testInputStr, Bold, Red)
-		// This should apply Bold first, then Red to the result
 		expected := ansi.Bold + ansi.Red + testInputStr + ansi.Default + ansi.ResetIntensity
 		assert.Equal(t, expected, result)
 	})
