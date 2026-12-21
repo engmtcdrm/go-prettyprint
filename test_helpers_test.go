@@ -38,11 +38,7 @@ func set24BitTestVars(isForeground bool) (testType string, colorPrefix string, r
 // set8BitTestVars is a helper function to set up test variables for 8-bit color
 // tests. It returns the test type (foreground or background), the color prefix,
 // and the ANSI reset code.
-func set8BitTestVars(isForeground bool) (string, string, string) {
-	var testType string
-	var colorPrefix string
-	var resetANSI string
-
+func set8BitTestVars(isForeground bool) (testType string, colorPrefix string, resetANSI string) {
 	if isForeground {
 		testType = "foreground"
 		colorPrefix = ansi.CSI + "38;5;"
