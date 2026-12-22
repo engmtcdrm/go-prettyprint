@@ -13,25 +13,23 @@ jobs:
   validate-pr-title-and-commits:
     name: Validate PR Title and Commit Messages
     uses: ./.github/workflows/conventional-pr-commit-action.yml
-  lint:
+  linter:
     name: Run Linter
     uses: ./.github/workflows/lint-action.yml
     with:
       go-version: 1.27.5
   test:
-    name: Run Tests
+    name: Run Tests/Check Code Coverage
     needs:
       - validate-pr-title-and-commits
-      - lint
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup Go
-        uses: actions/setup-go@v7
-        with:
-          go-version: 1.27.5
-
-      - name: Run Tests
-        run: go test ./... -v
+      - linter
+    uses: engmtcdrm/uncloak/.github/workflows/uncloak-action.yml@v0.8.0
+    permissions:
+      contents: read
+      pull-requests: write
+    with:
+      os_matrix: '["ubuntu-latest"]'
+      go_version: 1.27.5
+      base_ref: ${{ github.event.pull_request.base.sha || github.event.before }}
+      head_ref: ${{ github.sha }}
+      gate: true
