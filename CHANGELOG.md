@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v2.0.0] - 2026-12-21
+
 ### Added
 
 - feat: added functions for using hex codes to color foreground and background ([#10](https://github.com/engmtcdrm/go-prettyprint/pull/10))
