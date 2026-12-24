@@ -1,6 +1,7 @@
 module github.com/engmtcdrm/go-prettyprint/v2
 
-go 1.27.5
+// This should match the minimum supported version for this module
+go 1.24
 
 require (
 	github.com/engmtcdrm/go-ansi/v2 v2.0.0
