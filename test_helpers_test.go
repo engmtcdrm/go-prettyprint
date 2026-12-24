@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/engmtcdrm/go-ansi"
+	"github.com/engmtcdrm/go-ansi/v2"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -25,11 +25,11 @@ func set24BitTestVars(isForeground bool) (testType string, colorPrefix string, r
 	if isForeground {
 		testType = "foreground"
 		colorPrefix = ansi.CSI + "38;2;"
-		resetANSI = ansi.Default
+		resetANSI = ansi.ResetFg
 	} else {
 		testType = "background"
 		colorPrefix = ansi.CSI + "48;2;"
-		resetANSI = ansi.DefaultBg
+		resetANSI = ansi.ResetBg
 	}
 
 	return testType, colorPrefix, resetANSI
@@ -42,11 +42,11 @@ func set8BitTestVars(isForeground bool) (testType string, colorPrefix string, re
 	if isForeground {
 		testType = "foreground"
 		colorPrefix = ansi.CSI + "38;5;"
-		resetANSI = ansi.Default
+		resetANSI = ansi.ResetFg
 	} else {
 		testType = "background"
 		colorPrefix = ansi.CSI + "48;5;"
-		resetANSI = ansi.DefaultBg
+		resetANSI = ansi.ResetBg
 	}
 
 	return testType, colorPrefix, resetANSI

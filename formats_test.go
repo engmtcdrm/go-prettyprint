@@ -3,7 +3,7 @@ package prettyprint
 import (
 	"testing"
 
-	"github.com/engmtcdrm/go-ansi"
+	"github.com/engmtcdrm/go-ansi/v2"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -22,7 +22,7 @@ func Test_Format(t *testing.T) {
 
 	t.Run("should apply multiple formatting functions correctly", func(t *testing.T) {
 		result := Format(testInputStr, Bold, Red)
-		expected := ansi.Bold + ansi.Red + testInputStr + ansi.Default + ansi.ResetIntensity
+		expected := ansi.Bold + ansi.Red + testInputStr + ansi.ResetFg + ansi.ResetIntensity
 		assert.Equal(t, expected, result)
 	})
 }
@@ -48,13 +48,13 @@ func Test_Nesting(t *testing.T) {
 	})
 
 	t.Run("should restore Red after nested Green", func(t *testing.T) {
-		expected := ansi.Red + testInputStr + ansi.Green + testInputStr + ansi.Default + ansi.Red + testInputStr + ansi.Default
+		expected := ansi.Red + testInputStr + ansi.Green + testInputStr + ansi.ResetFg + ansi.Red + testInputStr + ansi.ResetFg
 		results := Red(testInputStr + Green(testInputStr) + testInputStr)
 		assert.Equal(t, expected, results)
 	})
 
 	t.Run("should restore RedBg after nested GreenBg", func(t *testing.T) {
-		expected := ansi.RedBg + testInputStr + ansi.GreenBg + testInputStr + ansi.DefaultBg + ansi.RedBg + testInputStr + ansi.DefaultBg
+		expected := ansi.RedBg + testInputStr + ansi.GreenBg + testInputStr + ansi.ResetBg + ansi.RedBg + testInputStr + ansi.ResetBg
 		results := RedBg(testInputStr + GreenBg(testInputStr) + testInputStr)
 		assert.Equal(t, expected, results)
 	})
@@ -66,13 +66,13 @@ func Test_Nesting(t *testing.T) {
 	})
 
 	t.Run("should keep unrelated styles independent", func(t *testing.T) {
-		expected := ansi.Bold + ansi.Red + testInputStr + ansi.Default + testInputStr + ansi.ResetIntensity
+		expected := ansi.Bold + ansi.Red + testInputStr + ansi.ResetFg + testInputStr + ansi.ResetIntensity
 		results := Bold(Red(testInputStr) + testInputStr)
 		assert.Equal(t, expected, results)
 	})
 
 	t.Run("should restore style after a full reset within the text", func(t *testing.T) {
-		expected := ansi.Red + testInputStr + ansi.Reset + ansi.Red + testInputStr + ansi.Default
+		expected := ansi.Red + testInputStr + ansi.Reset + ansi.Red + testInputStr + ansi.ResetFg
 		results := Red(testInputStr + ansi.Reset + testInputStr)
 		assert.Equal(t, expected, results)
 	})
@@ -96,8 +96,8 @@ func Test_Nesting(t *testing.T) {
 // Tests for [wrap] function.
 func Test_wrap(t *testing.T) {
 	t.Run("should wrap plain text", func(t *testing.T) {
-		expected := ansi.Red + testInputStr + ansi.Default
-		result := wrap(ansi.Red, ansi.Default, testInputStr)
+		expected := ansi.Red + testInputStr + ansi.ResetFg
+		result := wrap(ansi.Red, ansi.ResetFg, testInputStr)
 		assert.Equal(t, expected, result)
 	})
 
@@ -125,7 +125,7 @@ func Test_wrap(t *testing.T) {
 
 	t.Run("should preserve unrelated resets in nested styles", func(t *testing.T) {
 		expected := ansi.Bold + "before " + ansi.Red + "inner" +
-			ansi.Default + " after" + ansi.ResetIntensity
+			ansi.ResetFg + " after" + ansi.ResetIntensity
 		input := "before " + Red("inner") + " after"
 		result := wrap(ansi.Bold, ansi.ResetIntensity, input)
 		assert.Equal(t, expected, result)
@@ -133,9 +133,9 @@ func Test_wrap(t *testing.T) {
 
 	t.Run("should restore outer color after nested color", func(t *testing.T) {
 		expected := ansi.Red + "before " + ansi.Blue + "inner" +
-			ansi.Default + ansi.Red + " after" + ansi.Default
+			ansi.ResetFg + ansi.Red + " after" + ansi.ResetFg
 		input := "before " + Blue("inner") + " after"
-		result := wrap(ansi.Red, ansi.Default, input)
+		result := wrap(ansi.Red, ansi.ResetFg, input)
 		assert.Equal(t, expected, result)
 	})
 
@@ -169,9 +169,9 @@ func Test_wrap(t *testing.T) {
 	})
 
 	t.Run("should restore style after ansi.Reset when end is a different sequence", func(t *testing.T) {
-		expected := ansi.Red + "before " + ansi.Reset + ansi.Red + "after" + ansi.Default
+		expected := ansi.Red + "before " + ansi.Reset + ansi.Red + "after" + ansi.ResetFg
 		input := "before " + ansi.Reset + "after"
-		result := wrap(ansi.Red, ansi.Default, input)
+		result := wrap(ansi.Red, ansi.ResetFg, input)
 		assert.Equal(t, expected, result)
 	})
 }

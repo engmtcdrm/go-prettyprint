@@ -3,7 +3,7 @@ package prettyprint
 import (
 	"fmt"
 
-	"github.com/engmtcdrm/go-ansi"
+	"github.com/engmtcdrm/go-ansi/v2"
 )
 
 // Bold formats using the default formats for its operands and returns the
