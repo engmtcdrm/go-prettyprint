@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- build: upgraded ansi package to v2 ([#13](https://github.com/engmtcdrm/go-prettyprint/pull/13))
+- chore: updated upgrade-packages to also upgrade test only packages ([#13](https://github.com/engmtcdrm/go-prettyprint/pull/13))
+
 ## [v2.0.0] - 2026-12-21
 
 ### Added
