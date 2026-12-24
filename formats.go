@@ -4,7 +4,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/engmtcdrm/go-ansi"
+	"github.com/engmtcdrm/go-ansi/v2"
 )
 
 // Format applies the formatting functions to the message in reverse order,

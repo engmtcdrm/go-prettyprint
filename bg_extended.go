@@ -3,7 +3,7 @@ package prettyprint
 import (
 	"fmt"
 
-	"github.com/engmtcdrm/go-ansi"
+	"github.com/engmtcdrm/go-ansi/v2"
 )
 
 // Bg24Bit formats using the default formats for its operands and returns the
@@ -18,7 +18,7 @@ func Bg24Bit(r int, g int, b int, a ...any) string {
 		return fmt.Sprint(a...)
 	}
 
-	return wrap(bgColor, ansi.DefaultBg, fmt.Sprint(a...))
+	return wrap(bgColor, ansi.ResetBg, fmt.Sprint(a...))
 }
 
 // Bg24Bitf formats according to a format specifier and returns the resulting
@@ -32,7 +32,7 @@ func Bg24Bitf(r int, g int, b int, format string, a ...any) string {
 		return fmt.Sprintf(format, a...)
 	}
 
-	return wrap(bgColor, ansi.DefaultBg, fmt.Sprintf(format, a...))
+	return wrap(bgColor, ansi.ResetBg, fmt.Sprintf(format, a...))
 }
 
 // Bg8Bit formats using the default formats for its operands and returns the
@@ -47,7 +47,7 @@ func Bg8Bit(color int, a ...any) string {
 		return fmt.Sprint(a...)
 	}
 
-	return wrap(bgColor, ansi.DefaultBg, fmt.Sprint(a...))
+	return wrap(bgColor, ansi.ResetBg, fmt.Sprint(a...))
 }
 
 // Bg8Bitf formats according to a format specifier and returns the resulting
@@ -61,7 +61,7 @@ func Bg8Bitf(color int, format string, a ...any) string {
 		return fmt.Sprintf(format, a...)
 	}
 
-	return wrap(bgColor, ansi.DefaultBg, fmt.Sprintf(format, a...))
+	return wrap(bgColor, ansi.ResetBg, fmt.Sprintf(format, a...))
 }
 
 // BgHex formats using the default formats for its operands and returns the

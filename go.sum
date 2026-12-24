@@ -1,6 +1,6 @@
-github.com/engmtcdrm/go-ansi v1.1.0 h1:7gispbFxi/f2Ooc3+iANxNZ+/p4WyoThq0BilcP1twc=
-github.com/engmtcdrm/go-ansi v1.1.0/go.mod h1:IreLDztoCaS2/ABvnqrGtxKZYzAA1NRHO03o6o2ycEw=
+github.com/engmtcdrm/go-ansi/v2 v2.0.0 h1:Txg/hba/xIH2D4H+ngWM4lMI9VaLHCjeWiJ0bEqSz8w=
+github.com/engmtcdrm/go-ansi/v2 v2.0.0/go.mod h1:LnzE2HT8UDPYyNrpga4oUZE9GQ7yJT+oQ0CdD3xJpyI=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
-go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
-go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
+go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
